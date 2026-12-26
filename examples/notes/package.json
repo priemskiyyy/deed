@@ -1,0 +1,16 @@
+{
+  "name": "deed-example-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deed": "node node_modules/@priemskiyyy/deed-cli/dist/deed.js",
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/deed": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@priemskiyyy/deed-cli": "workspace:*"
+  }
+}

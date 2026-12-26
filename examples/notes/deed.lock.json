@@ -1,0 +1,82 @@
+{
+  "notes.list": {
+    "kind": "read",
+    "canUndo": false,
+    "agents": {
+      "describe": "Lists all notes that are not archived",
+      "isUntrusted": true,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "title"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["notes"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "notes.archive": {
+    "title": "Archive",
+    "keys": "E",
+    "kind": "change",
+    "canUndo": true,
+    "agents": {
+      "describe": "Archives one note. It can be brought back.",
+      "isUntrusted": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "The id of a note, from notes_list"
+          }
+        },
+        "required": ["note"]
+      }
+    }
+  },
+  "notes.remove": {
+    "title": "Delete for good",
+    "kind": "final",
+    "canUndo": false,
+    "agents": {
+      "describe": "Deletes one note for good",
+      "isUntrusted": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "The id of a note, from notes_list"
+          }
+        },
+        "required": ["note"]
+      }
+    }
+  },
+  "theme.set": {
+    "title": "Theme",
+    "kind": "change",
+    "canUndo": false
+  }
+}

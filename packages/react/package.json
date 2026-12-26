@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/deed-react",
+  "version": "0.1.0",
+  "description": "The hooks for Deed: a button, a menu, a question and an undo that all say the same.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/deed.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/deed/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/deed",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/deed": ">=0.1.0 <0.2",
+    "react": ">=19.0.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/deed": "workspace:*",
+    "react": "19.3.0"
+  },
+  "keywords": [
+    "actions",
+    "commands",
+    "command-palette",
+    "shortcuts",
+    "react",
+    "react-native",
+    "hooks",
+    "typescript",
+    "deed"
+  ]
+}

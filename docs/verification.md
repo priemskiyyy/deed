@@ -31,7 +31,7 @@ Measured once, on a virtual machine with four processors, so take it as a size a
 ## What nobody has seen yet
 
 - **A real model.** A script called the tools. Whether a model understands the words, and obeys `isUntrusted`, is open.
-- **Firefox and Safari.** The stories are written for them, and were not run.
+- **Safari.** Six of the stories run in Firefox and in the WebKit of Playwright, which is close to Safari and is not Safari.
 - **A phone, an emulator or a simulator.**
 - **A real app.** Two examples use it.
 - **Vue, Solid and Svelte** have no hooks.

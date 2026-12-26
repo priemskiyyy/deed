@@ -20,7 +20,7 @@ npm can trust a workflow only for a package that exists, so you publish the firs
 ### On GitHub
 
 1. Make the repository public. The packages link to it, and provenance needs it.
-2. Run the workflow `check` on `main` and wait until it is green. It is the first time that Firefox and WebKit see Deed.
+2. Run the workflow `check` on `main` and wait until it is green.
 3. Turn on private vulnerability reporting, under Advanced Security. `SECURITY.md` sends people there.
 4. Choose GitHub Actions as the source of GitHub Pages, and run the workflow `docs`.
 5. Create the environment `npm`, with yourself as its reviewer.

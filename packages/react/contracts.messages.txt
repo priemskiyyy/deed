@@ -1,0 +1,15 @@
+src/contracts/hooks.contracts.tsx
+  a wrong name
+    TS2353 Object literal may only specify known properties, and 'nota' does not exist in type 'PartOf<{ note: string; }>'.
+  a note is a text
+    TS2322 Type 'number' is not assignable to type 'string'.
+  nothing with a `nota` can be selected
+    TS2353 Object literal may only specify known properties, and 'nota' does not exist in type 'SelectionOf<{ notes: { ar ...  attach: Action<NoInfer<ZodObject<{ file: ZodInstanceOf<File>; day: ZodDate; }, $strip>>, void, unknown, never>; }; }>'.
+  a component does what the action says, with what it says
+    TS2339 Property 'nota' does not exist on type '{ note: string; }'.
+  a choice says everything
+    TS2322 Type '() => { id: string; title: string; input: {}; }[]' is not assignable to type '() => Choice<{ note: string; }, string>[]'.
+      Property 'note' is missing in type '{}' but required in type '{ note: string; }'.
+  another app
+    TS2322 Type 'Deed<{}>' is not assignable to type 'Deed<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString ...  attach: Action<NoInfer<ZodObject<{ file: ZodInstanceOf<File>; day: ZodDate; }, $strip>>, void, unknown, never>; }; }>'.
+      Property 'notes' is missing in type '{}' but required in type '{ notes: { archive: Action<NoInfer<z.ZodObject< ... ion<NoInfer<z.ZodObject<{ file: z.ZodInstanceOf<File>; day: z.ZodDate; }, z.core.$strip>>, void, unknown, never>; }; }'.

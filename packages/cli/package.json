@@ -1,0 +1,67 @@
+{
+  "name": "@priemskiyyy/deed-cli",
+  "version": "0.1.0",
+  "description": "The deed command: what an app can do, what agents see of it, and whether it is true.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/deed.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/deed/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/deed",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "sideEffects": [
+    "./dist/deed.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "deed": "./dist/deed.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/deed": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@priemskiyyy/deed": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "keywords": [
+    "actions",
+    "agents",
+    "cli",
+    "mcp",
+    "stress",
+    "testing",
+    "typescript",
+    "deed"
+  ]
+}

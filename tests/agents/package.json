@@ -1,0 +1,16 @@
+{
+  "name": "deed-agents-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@priemskiyyy/deed": "workspace:*",
+    "ai": "7.1.18",
+    "zod": "4.6.7"
+  }
+}

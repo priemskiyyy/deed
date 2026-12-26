@@ -1,0 +1,63 @@
+{
+  "name": "@priemskiyyy/deed",
+  "version": "0.1.0",
+  "description": "One list of everything an app can do, for its menu, its keys, its buttons, its code and AI agents. Typed, headless, without a dependency.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/deed.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/deed/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/deed",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./agents": {
+      "types": "./dist/agents.d.ts",
+      "import": "./dist/agents.js",
+      "default": "./dist/agents.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && tsc --noEmit -p tsconfig.bare.json && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "actions",
+    "commands",
+    "command-palette",
+    "shortcuts",
+    "ai-agents",
+    "webmcp",
+    "mcp",
+    "undo",
+    "standard-schema",
+    "typescript",
+    "deed",
+    "tanstack-intent"
+  ]
+}

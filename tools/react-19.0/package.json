@@ -1,0 +1,10 @@
+{
+  "name": "deed-react-19.0",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "devDependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

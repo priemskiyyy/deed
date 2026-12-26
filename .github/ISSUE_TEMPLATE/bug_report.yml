@@ -1,0 +1,32 @@
+name: Bug report
+description: A button, a key, a menu or an agent does not do what the list says.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Who ran which action, what it answered, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: Your action
+      description: The `action({ ... })` that it is about, and the options of `new Deed({ ... })` that matter.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What did it answer?
+      description: The whole outcome, or what `look()` says. And what your `onError` heard.
+      render: text
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where?
+      description: The versions of Deed, of React, of your schema library, and of Node, React Native or the browser. For an agent, say which one.
+    validations:
+      required: true

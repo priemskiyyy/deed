@@ -2,7 +2,7 @@
 
 Every package has the same version. [What was checked, and what nobody has seen yet](docs/verification.md).
 
-## @priemskiyyy/deed 0.1.0 - Unreleased
+## @priemskiyyy/deed 0.1.0 - 2026-12-28
 
 The first version.
 
@@ -12,13 +12,13 @@ The first version.
 - `/testing`: `attack` holds each action to its words, `stress` lives random lives and gives the shortest story that breaks, and `outline` with `compareOutlines` shows what changed for agents.
 - A skill for coding agents, `add-a-feature`.
 
-## @priemskiyyy/deed-react 0.1.0 - Unreleased
+## @priemskiyyy/deed-react 0.1.0 - 2026-12-28
 
 The first version.
 
 - `DeedProvider`, `useDeed`, `useAction`, `useOffers`, `useSelect`, `useOn`, `useQuestion` and `useUndo`, for the web and for React Native. They draw nothing, and need React 19.
 
-## @priemskiyyy/deed-cli 0.1.0 - Unreleased
+## @priemskiyyy/deed-cli 0.1.0 - 2026-12-28
 
 The first version.
 

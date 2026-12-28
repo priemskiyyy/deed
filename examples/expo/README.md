@@ -2,7 +2,7 @@
 
 Notes with a quick action under the icon and with links. Both go through `deed.run`, so they obey the same rules as the buttons.
 
-**Nobody has run it on a phone or in a simulator yet.** `pnpm check` runs its tests with the renderer of React Native, bundles it with Metro, and lets Hermes compile it.
+It ran on an iPhone 12 Pro and a Samsung Galaxy A14: [what was seen there](../../docs/verification.md#on-real-phones). `pnpm check` runs its tests with the renderer of React Native, bundles it with Metro, and lets Hermes compile it.
 
 ```sh
 pnpm install
@@ -15,7 +15,7 @@ Expo makes the `android/` and `ios/` projects by itself, and Git ignores them.
 
 ## What to try
 
-1. Hold the icon of the app. "New note" adds one, and "Open: The trip" opens the newest one, also when the app was closed.
+1. Hold the icon of the app. "New note" adds one, and "Open: The trip" opens the newest one. When the app was closed this works on Android only: [why](../../docs/phone.md).
 2. Open a link. It opens the note at once, because that changes nothing.
 
    ```sh

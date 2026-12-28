@@ -2,7 +2,7 @@
 
 **One list of everything your app can do.** You write an action once. The menu, the keys, the buttons, your own code and AI agents all read it from there, with the same rights, the same words and the same undo.
 
-> This is the first version. Everything on this page compiles and is tested, in Chrome with its own WebMCP, in Firefox and WebKit, and with the official MCP and AI SDKs. **No real model, no phone and no Safari had a part in it.** [What was checked, and what was not](docs/verification.md).
+> This is the first version. Everything on this page compiles and is tested, in Chrome with its own WebMCP, in Firefox and WebKit, and with the official MCP and AI SDKs. It ran on one iPhone and one Android phone. **No real model and no Safari had a part in it.** [What was checked, and what was not](docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/deed @priemskiyyy/deed-react zod

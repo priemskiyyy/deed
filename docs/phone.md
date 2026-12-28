@@ -7,9 +7,11 @@ description: "Links and quick actions run an action by its name, with the same r
 
 The core and the hooks work in React Native as they are. What is new on a phone comes from outside the app: a link, or a quick action under its icon. Both know only a name, and that is what `deed.run` is for.
 
-::: warning Nobody has run it on a phone yet
-[The example](https://github.com/priemskiyyy/deed/tree/main/examples/expo) passes its tests with the renderer of React Native, and Metro and Hermes build it for iOS and Android. No phone and no simulator had a part in it.
+::: warning A quick action can be lost on an iPhone
+**On an iPhone, a quick action that starts the app is lost with `expo-quick-actions` 6.0.2 and Expo SDK 58.** The app opens, and `QuickActions.initial` is `undefined`. The SDK reads the action from the launch options of the `AppDelegate`. An app with a `SceneDelegate` gets it somewhere else. One that is pressed while the app is alive works, and on Android both do.
 :::
+
+[The example](https://github.com/priemskiyyy/deed/tree/main/examples/expo) ran on an iPhone 12 Pro with iOS 18.3 and on a Samsung Galaxy A14 with Android 15. [What was tried there](verification.md#on-real-phones).
 
 ```ts
 import * as Linking from "expo-linking";

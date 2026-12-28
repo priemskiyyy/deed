@@ -28,11 +28,19 @@ This is the first version, and no app uses it yet.
 
 Measured once, on a virtual machine with four processors, so take it as a size and not as a promise. Asking for the whole menu again took 0.07 ms with 30 actions, 0.6 ms with 300, and 7 ms with 3000. One button took about a thousandth of a millisecond.
 
+## On real phones
+
+On 28 December 2026 the example ran as a release build on an iPhone 12 Pro with iOS 18.3 and on a Samsung Galaxy A14 with Android 15:
+
+- A link that opens a note does it at once. One that adds or removes a note asks first and says that a link wants it, also when the link started the app.
+- A quick action works on both while the app is alive, and on Android also when it starts the app.
+- **On an iPhone, a quick action that starts the app is lost with `expo-quick-actions` 6.0.2 and Expo SDK 58.** The app opens, and `QuickActions.initial` is `undefined`. The SDK reads the action from the launch options of the `AppDelegate`. An app with a `SceneDelegate` gets it somewhere else. One that is pressed while the app is alive works, and on Android both do.
+
 ## What nobody has seen yet
 
 - **A real model.** A script called the tools. Whether a model understands the words, and obeys `isUntrusted`, is open.
 - **Safari.** Six of the stories run in Firefox and in the WebKit of Playwright, which is close to Safari and is not Safari.
-- **A phone, an emulator or a simulator.**
+- **Another phone,** or another version of iOS and Android than [those two](#on-real-phones).
 - **A real app.** Two examples use it.
 - **Vue, Solid and Svelte** have no hooks.
 

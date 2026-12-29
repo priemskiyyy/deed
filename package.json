@@ -37,6 +37,7 @@
     "@babel/core": "7.29.21",
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.63.0",
+    "@priemskiyyy/grant": "file:vendor/priemskiyyy-grant.tgz",
     "@tanstack/intent": "0.5.7",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

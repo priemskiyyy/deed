@@ -2,7 +2,7 @@
 
 The provider and the hooks of [Deed](https://github.com/priemskiyyy/deed). They draw nothing, and need React 19.
 
-> This is the first version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
+> This is an early version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
 
 ```tsx
 import { action, Deed } from "@priemskiyyy/deed";

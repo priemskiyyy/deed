@@ -2,7 +2,7 @@
 
 The `deed` command of [Deed](https://github.com/priemskiyyy/deed): what your app can do, whether agents may do more than yesterday, and random lives that look for what breaks.
 
-> This is the first version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
+> This is an early version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
 
 ```ts
 // src/createApp.ts

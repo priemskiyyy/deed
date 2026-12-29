@@ -28,6 +28,7 @@ import type { Entry } from "src/types/Entry";
 import type { IconOf } from "src/types/IconOf";
 import type { IdOf } from "src/types/IdOf";
 import type { AnyHandle } from "src/types/internal/AnyHandle";
+import type { AnyOptions } from "src/types/internal/AnyOptions";
 import type { Judged } from "src/types/internal/Judged";
 import type { Read } from "src/types/internal/Read";
 import type { Row } from "src/types/internal/Row";
@@ -100,7 +101,7 @@ export class Deed<All extends Actions = Actions> {
   /** Every action, by its group and its name. */
   do: Do<All>;
   /** The same, for whatever its list is. */
-  #options: Options<Actions>;
+  #options: AnyOptions;
   #entries: Map<string, Entry>;
   #brought = new Map<string, Pile<Brought<AnyAction>>>();
   #selections = new Pile<object>();
@@ -279,7 +280,7 @@ export class Deed<All extends Actions = Actions> {
   /** The same actions for somebody else. On a server, one for each request. Nothing is shared. */
   for(this: void, who: WhoOf<All>): Deed<All>;
   for(who: unknown): unknown {
-    return new Deed<Actions>({ ...this.options, who: () => who, watch: [] });
+    return new Deed<Actions>({ ...this.#options, who: () => who, watch: [] });
   }
 
   /** Every action with its name, also those that nobody may do now. For tools of your own. */

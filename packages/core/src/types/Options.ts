@@ -25,13 +25,13 @@ export type Options<All extends Actions> = {
   /** Whatever changes what somebody may do, or how it is called: a session, a cache, the language. */
   watch?: { subscribe: (listener: () => void) => () => void }[];
   /** The keys that somebody chose instead, such as in your settings. `null` takes them away. Every button, menu and list shows what comes back, so put whatever keeps them into `watch`. */
-  keys?(this: void, action: IdOf<All>, keys: string | null): string | null;
+  keys?: (this: void, action: IdOf<All>, keys: string | null) => string | null;
   /** Asks a person. Without it, a component does with `useQuestion`. */
-  confirm?(
+  confirm?: (
     this: void,
     question: Asked<QuestionOf<All>>,
-  ): boolean | Promise<boolean>;
-  onEvent?(this: void, event: DeedEvent<IdOf<All>, WhoOf<All>>): void;
+  ) => boolean | Promise<boolean>;
+  onEvent?: (this: void, event: DeedEvent<IdOf<All>, WhoOf<All>>) => void;
   /** What went wrong. No button and no menu breaks because of it. */
   onError?(this: void, error: unknown): void;
 } & (unknown extends WhoOf<All>
@@ -41,5 +41,5 @@ export type Options<All extends Actions> = {
     ? { explain?(this: void, reason: Decision): string }
     : {
         /** Words for each decision of a rule that is no yes, for people and for agents. */
-        explain(this: void, reason: ReasonOf<All>): string;
+        explain: (this: void, reason: ReasonOf<All>) => string;
       });

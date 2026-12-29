@@ -10,10 +10,13 @@ src/contracts/agents.contracts.ts
 src/contracts/decision.contracts.ts
   nobody has words for what grant decides
     TS2345 Argument of type '{ who: () => Person; actions: { tickets: { close: Action<NoInfer<z.ZodObject<{ ticket: z.Zod ... ng; }, $strip>>, void, Person, never, May, "There is no ticket" | Decision<"closed", "agent", FieldOf<Ticket>>>; }; }>'.
-      Property 'explain' is missing in type '{ who: () => Person; actions: { tickets: { close: Action<NoInfer<z.ZodO ... d in type '{ explain(this: void, reason: Unknown<FieldOf<Ticket>> | No<"closed", "agent", FieldOf<Ticket>>): string; }'.
+      Property 'explain' is missing in type '{ who: () => Person; actions: { tickets: { close: Action<NoInfer<z.ZodO ...  type '{ explain: (this: void, reason: Unknown<FieldOf<Ticket>> | No<"closed", "agent", FieldOf<Ticket>>) => string; }'.
   nobody has words for the rule `locked`
     TS2322 Type '(reason: GrantDecision<"closed">) => "no" | "unknown" | "yes"' is not assignable to type '(this: void, r ...  "no"; because: "field"; fields: FieldOf<Ticket>[]; } | { status: "no"; because: "never"; rule: "locked"; }) => string'.
       Type 'Ever & { status: "no" | "unknown"; }' is missing the following properties from type '{ status: "no"; because: "field"; fields: string[]; }': because, fields
+  the words were written before there was an action with the rule `locked`
+    TS2322 Type '(reason: ReasonOf<{ tickets: { close: typeof close; }; }>) => "no" | "unknown"' is not assignable to typ ...  "no"; because: "field"; fields: FieldOf<Ticket>[]; } | { status: "no"; because: "never"; rule: "locked"; }) => string'.
+      Type 'Ever & { status: "no" | "unknown"; }' is missing the following properties from type '{ status: "no"; because: "field"; fields: FieldOf<Ticket>[]; }': because, fields
   that nobody knows yet is forgotten
     TS2349 This expression is not callable.
       Type 'NonExhaustiveError<Unknown<FieldOf<Ticket>>>' has no call signatures.
@@ -64,6 +67,15 @@ src/contracts/deed.contracts.ts
   one of the rights knows nobody who is signed out
     TS2322 Type 'User | null | undefined' is not assignable to type 'User'.
       Type 'undefined' is not assignable to type 'User'.
+  it asks about one action, and not about the others
+    TS2322 Type '(question: Omit<Only<"notes.archive">, "answer">) => boolean' is not assignable to type '(this: void, qu ... er; }>, "answer"> | Omit<Question<"theme.set", { theme: "dark" | "light"; }>, "answer">) => boolean | Promise<boolean>'.
+      Property 'note' is missing in type 'Empty' but required in type '{ note: string; }'.
+  an undo is told as well
+    TS2322 Type '({ outcome }: Extract<DeedEvent<Id, User>, { type: "run"; }>) => "absent" | "denied" | "done" | "failed" ... theme: ZodEnum<{ light: "light"; dark: "dark"; }>; }, $strip>>, void, unknown, never, May, May>; }; }>, User>) => void'.
+      Type '"undo"' is not assignable to type '"run"'.
+  the others have keys as well
+    TS2322 Type '(this: void, _: "notes.archive", keys: string | null) => string | null' is not assignable to type '(this ...  "light"; dark: "dark"; }>; }, $strip>>, void, unknown, never, May, May>; }; }>, keys: string | null) => string | null'.
+      Type '"notes.find"' is not assignable to type '"notes.archive"'.
   no such action
     TS2551 Property 'archiv' does not exist on type '{ archive: Handle<Action<NoInfer<ZodObject<{ note: ZodString; }, $st ... nt: Handle<Action<undefined, { count: number; secret: string; }, unknown, never, May, May>>; }'. Did you mean 'archive'?
   a component does what the action says, with what it says

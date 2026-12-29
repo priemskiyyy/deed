@@ -153,6 +153,17 @@ new Deed({
   actions: { tickets: { close, delete: remove } },
 });
 
+/** The reasons of the actions that were there first. */
+const explainClose = (reason: ReasonOf<{ tickets: { close: typeof close } }>) =>
+  reason.status;
+
+new Deed({
+  who: () => person,
+  // @ts-expect-error the words were written before there was an action with the rule `locked`
+  explain: explainClose,
+  actions: { tickets: { close, delete: remove } },
+});
+
 new Deed({
   who: () => person,
   explain: (reason) =>

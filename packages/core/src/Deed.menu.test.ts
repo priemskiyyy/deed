@@ -1,6 +1,7 @@
 import { action } from "src/action";
 import { Deed } from "src/Deed";
 import { createNotes } from "src/Deed.fixture";
+import type { Actions } from "src/types/Actions";
 import { describe, expect, test, vi } from "vitest";
 import { z } from "zod";
 
@@ -254,15 +255,13 @@ test("while somebody listens, nothing is asked again until something changed", (
 });
 
 test("each of its methods can be taken out, also one that a class of yours has instead", () => {
-  class Loud extends Deed {
+  class Loud<All extends Actions> extends Deed<All> {
     override known() {
       return [...super.known(), ...super.known()];
     }
   }
 
-  const { options } = createNotes().deed;
-
-  const loud = new Loud({ actions: options.actions });
+  const loud = new Loud(createNotes().deed.options);
 
   expect(loud.known().length).toBe(12);
 
@@ -271,7 +270,7 @@ test("each of its methods can be taken out, also one that a class of yours has i
   );
 
   expect(names.length).toBe(14);
-  expect(Object.keys(new Loud(options))).toEqual(expect.arrayContaining(names));
+  expect(Object.keys(loud)).toEqual(expect.arrayContaining(names));
 });
 
 test("its parts can be taken out", () => {

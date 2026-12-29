@@ -6,8 +6,11 @@ import { action } from "src/action";
 import { Deed } from "src/Deed";
 import type { Actions } from "src/types/Actions";
 import type { AnyDeed } from "src/types/AnyDeed";
+import type { DeedEvent } from "src/types/DeedEvent";
 import type { Given } from "src/types/Given";
+import type { Options } from "src/types/Options";
 import type { OutOf } from "src/types/OutOf";
+import type { QuestionOf } from "src/types/QuestionOf";
 import type { Schema } from "src/types/Schema";
 import type { State } from "src/types/State";
 import type { WhoOf } from "src/types/WhoOf";
@@ -326,6 +329,19 @@ new Deed({
   },
 });
 
+// Functions that stand elsewhere.
+const confirm: Options<typeof deed.options.actions>["confirm"] = (question) =>
+  question.action !== "theme.set" || question.input.theme === "dark";
+
+const onEvent: Options<typeof deed.options.actions>["onEvent"] = ({ type }) => {
+  expectTypeOf(type).toEqualTypeOf<"run" | "undo">();
+};
+
+const keys: Options<typeof deed.options.actions>["keys"] = (_, chosen) =>
+  chosen;
+
+new Deed({ ...deed.options, confirm, onEvent, keys });
+
 // The keys that somebody chose, by the name of the action.
 new Deed({
   keys: (id, keys) => {
@@ -423,6 +439,31 @@ new Deed({
       c: action({ title: () => "c", can: (who: User) => who.isOwner || "no" }),
     },
   },
+});
+
+type Only<Id extends string> = Extract<
+  QuestionOf<typeof deed.options.actions>,
+  { action: Id }
+>;
+
+new Deed({
+  ...deed.options,
+  // @ts-expect-error it asks about one action, and not about the others
+  confirm: (question: Omit<Only<"notes.archive">, "answer">) =>
+    question.input.note !== "",
+});
+
+new Deed({
+  ...deed.options,
+  // @ts-expect-error an undo is told as well
+  onEvent: ({ outcome }: Extract<DeedEvent<Id, User>, { type: "run" }>) =>
+    outcome.status,
+});
+
+new Deed({
+  ...deed.options,
+  // @ts-expect-error the others have keys as well
+  keys: (_: "notes.archive", keys) => keys,
 });
 
 // @ts-expect-error no such action

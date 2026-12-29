@@ -4,7 +4,8 @@ Every package has the same version. [What was checked, and what nobody has seen 
 
 ## @priemskiyyy/deed 0.2.0 - 2026-12-30
 
-- **Breaking: there is a new answer, `unclear`.** Nobody knows yet, because a rule answered `unknown`. Nothing runs, nobody is asked, and agents do not see the tool until it is known. An exhaustive `match` over an outcome, a `state` or what an agent hears does not compile until it knows `unclear`. Without `explain` you never get one, so put it beside `denied` and `unfit`, which have a `why` too.
+- **Breaking: there is a new answer, `unclear`.** Nobody knows yet, because a rule answered `unknown`. Nothing runs and nobody is asked, and an agent that calls it hears `unclear`. [Which tools an agent sees](docs/rights.md#what-an-agent-sees) in that time depends on the rule. An exhaustive `match` over an outcome, a `state` or what an agent hears does not compile until it knows `unclear`. Without `explain` you never get one, so put it beside `denied` and `unfit`, which have a `why` too.
+- **Breaking: `confirm`, `onEvent` and `keys` have to take everything that comes.** A `confirm` that was written for the question of one action compiled, and got the questions of all the others too. Now it does not compile. Write the function right into the Deed, and it knows all of them. One that stands elsewhere takes its type from there, such as `const confirm: Options<typeof actions>["confirm"] = …`.
 - **`can` and `when` may answer with a decision** of [`@priemskiyyy/grant`](https://github.com/priemskiyyy/grant): `when: ({ ticket }, { rights }) => rights.ticket.close(find(ticket))`. Anything with a `status` of `yes`, `no` or `unknown` fits, and Deed still depends on nothing.
 - **`explain` has the words for it.** A Deed whose rules decide does not compile without it, and it has to know every reason of every rule. A Deed whose rules only answer `true` or words needs none.
 - **`Action` has two more types at its end,** for what `can` and `when` answer. They have a default.
@@ -19,7 +20,7 @@ Every package has the same version. [What was checked, and what nobody has seen 
 
 ## @priemskiyyy/deed-cli 0.2.0 - 2026-12-30
 
-- `deed mcp` leaves a tool out as long as nobody knows whether it may be used.
+- An agent that calls a tool of `deed mcp` hears `unclear` while nobody knows whether it may. A tool whose `can` does not know yet is not in the list.
 - Requires `@priemskiyyy/deed` 0.2.
 
 ## @priemskiyyy/deed 0.1.0 - 2026-12-28

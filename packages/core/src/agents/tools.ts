@@ -4,7 +4,7 @@ import type { AnyDeed } from "src/types/AnyDeed";
 import type { ToolsOptions } from "src/types/internal/ToolsOptions";
 
 /**
- * What an agent may use now, in no protocol yet. It sees what is described, and never what this person may not do, or what nobody knows yet.
+ * What an agent may use now, in no protocol yet. It sees what is described, and never what `can` forbids, or what `can` does not know yet.
  *
  * @example
  * ```ts

@@ -209,7 +209,15 @@ In the first second of an app nobody knows the rights. Grant answers `unknown`, 
 | A key                          | Whoever listens presses only a row that is `ready`. Pressed anyway, nothing runs                            |
 | `deed.do`, `press`, `deed.run` | Nothing runs and nobody is asked. The outcome is `unclear`                                                  |
 | A question that is open        | The rules are asked again after the yes. When the rights are gone by then, it does not run and is `unclear` |
-| Agents                         | The tool is not in the list. With `webmcp` it comes by itself. Whoever calls it with `mcp` hears `unclear`  |
+| An agent that calls the tool   | Nothing runs and nobody is asked. It hears `unclear`                                                        |
+
+### What an agent sees
+
+- **`can` answers `unknown`:** the tool is not in the list. With `webmcp` it comes by itself once it is known.
+- **`when` answers `unknown`:** `when` needs the input. So a tool with an input that has to be there stays in the list, such as `tickets.close` above, and only a call hears `unclear`.
+- **The action can be asked without an input,** because it has none or everything in it is optional: `when` is asked like that for the list, and an `unknown` hides the tool. That also happens when all the rights are known, because a rule that gets no ticket can answer `unknown`, too. So answer in words where the ticket is missing. That is a no of `when`, and the tool stays: `ticket === undefined ? "Which ticket?" : rights.ticket.close(find(ticket))`.
+
+### Afterwards
 
 Once it is known, everything that is in `watch` says so, and the button is ready or says why not. Nothing that was pressed before runs by itself then.
 

@@ -763,7 +763,11 @@ export class World {
       this.#plan.rules.flatMap((rule) => {
         const { state } = read(rule, {}, { isPerson: false });
 
-        if (state === "denied" || state === "absent" || state === "unclear") {
+        if (
+          state === "denied" ||
+          state === "absent" ||
+          (state === "unclear" && rule.decides === "can")
+        ) {
           return [];
         }
 

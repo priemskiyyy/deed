@@ -213,9 +213,7 @@ In the first second of an app nobody knows the rights. Grant answers `unknown`, 
 
 ### What an agent sees
 
-- **`can` answers `unknown`:** the tool is not in the list. With `webmcp` it comes by itself once it is known.
-- **`when` answers `unknown`:** `when` needs the input. So a tool with an input that has to be there stays in the list, such as `tickets.close` above, and only a call hears `unclear`.
-- **The action can be asked without an input,** because it has none or everything in it is optional: `when` is asked like that for the list, and an `unknown` hides the tool. That also happens when all the rights are known, because a rule that gets no ticket can answer `unknown`, too. So answer in words where the ticket is missing. That is a no of `when`, and the tool stays: `ticket === undefined ? "Which ticket?" : rights.ticket.close(find(ticket))`.
+**`can` decides whether an agent sees a tool, and `when` decides whether a call goes through.** While `can` answers `unknown`, the tool is not in the list, and with `webmcp` it comes by itself once it is known. `when` never hides one, because an agent says only with its call which ticket it means. While `when` answers `unknown`, the call hears `unclear`.
 
 ### Afterwards
 

@@ -289,7 +289,7 @@ export class Deed<All extends Actions = Actions> {
     return Array.from(this.#entries.values());
   }
 
-  /** How an action looks to somebody who has selected nothing, such as an agent. */
+  /** How an action looks to an agent. It says only later what it wants to do it with, so `when` is not asked. */
   lookAs(this: void, id: string): Look;
   lookAs(id: string) {
     const entry = this.#entries.get(id);
@@ -298,7 +298,9 @@ export class Deed<All extends Actions = Actions> {
       return { state: "absent", why: null, isRunning: false };
     }
 
-    return this.#look(entry, {}, this.#readPerson());
+    const { when: _, ...action } = entry.action;
+
+    return this.#look({ ...entry, action }, {}, this.#readPerson());
   }
 
   /** Pressed twice, it is still one. */

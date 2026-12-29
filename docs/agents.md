@@ -54,7 +54,7 @@ export const deed = new Deed({
 
 The name for agents is `notes_archive`. What an input means belongs into its schema, with `.describe()`.
 
-A tool that this person may not use is not in the list, and whoever calls it anyway hears `unknown`, as for a name that does not exist. So an agent cannot find out what others may do. While `can` [does not know yet](./rights.md#what-an-agent-sees), it is not in the list either. Whoever calls a tool that nobody knows about yet hears `unclear`.
+A tool that this person may not use is not in the list, and whoever calls it anyway hears `unknown`, as for a name that does not exist. So an agent cannot find out what others may do. While `can` [does not know yet](./rights.md#what-an-agent-sees), it is not in the list either. `when` never hides a tool. It decides whether a call goes through, and while it does not know, the call hears `unclear`.
 
 ## What an agent may do
 

@@ -498,6 +498,12 @@ export const mutants = [
     after: 'if (state === "absent") {',
   },
   {
+    name: "a tool goes because nobody knows whether a call goes through",
+    file: DEED,
+    before: "return this.#look({ ...entry, action }, {}, this.#readPerson());",
+    after: "return this.#look(entry, {}, this.#readPerson());",
+  },
+  {
     name: "an agent hears that there is no such tool, and nobody knows yet",
     file: `${CORE}/agents/mcp.ts`,
     before: "({ tool }) => tool.name === name,",

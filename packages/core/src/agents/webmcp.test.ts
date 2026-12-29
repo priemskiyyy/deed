@@ -1,11 +1,14 @@
 import { action } from "src/action";
 import { joinSignals } from "src/agents/joinSignals";
+import { mcp } from "src/agents/mcp";
+import { tools } from "src/agents/tools";
 import { webmcp } from "src/agents/webmcp";
 import { Deed } from "src/Deed";
 import { createNotes, sleep } from "src/Deed.fixture";
 import { createTickets } from "src/Deed.grant.fixture";
 import type { ModelContext } from "src/types/agents/ModelContext";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 type Shown = {
   name: string;
@@ -422,4 +425,91 @@ test("a tool comes by itself once somebody knows the rights, and goes when nobod
   expect(list()).toEqual([]);
 
   agents.dispose();
+});
+
+// `can` decides whether an agent sees a tool, and `when` whether a call goes through.
+describe.each([
+  { has: "no input", input: undefined },
+  {
+    has: "an optional input",
+    input: z.object({ ticket: z.string().optional() }),
+  },
+  { has: "a required input", input: z.object({ ticket: z.string() }) },
+])("an action with $has", ({ input }) => {
+  test.each([
+    { rule: "can", before: [] },
+    { rule: "when", before: ["a_b"] },
+  ])("`$rule` does not know yet", async ({ rule, before }) => {
+    const { context, open } = createBrowser();
+    const listeners = new Set<() => void>();
+    const heard: string[][] = [];
+    const run = vi.fn();
+    const confirm = vi.fn(() => true);
+    let status: "unknown" | "yes" = "unknown";
+
+    const deed = new Deed({
+      watch: [
+        {
+          subscribe: (listener) => {
+            listeners.add(listener);
+
+            return () => listeners.delete(listener);
+          },
+        },
+      ],
+      explain: () => "One moment",
+      confirm,
+      actions: {
+        a: {
+          b: action({
+            title: () => "b",
+            describe: "Does it",
+            kind: "final",
+            input,
+            [rule]: () => ({ status }),
+            run,
+          }),
+        },
+      },
+    });
+
+    const server = mcp(deed);
+    const agents = webmcp(deed, { context });
+
+    // The AI SDK gets `tools`.
+    const list = () => [
+      tools(deed).map(({ name }) => name),
+      server.list().map(({ name }) => name),
+      Array.from(open.keys()),
+    ];
+
+    const call = async () =>
+      (await server.call("a_b", { ticket: "1" })).structuredContent;
+
+    agents.start();
+    deed.subscribe(() => {
+      heard.push(tools(deed).map(({ name }) => name));
+    });
+    await sleep();
+
+    expect(list()).toEqual([before, before, before]);
+    expect(await call()).toEqual({ status: "unclear", why: "One moment" });
+    expect([run, confirm].map(({ mock }) => mock.calls.length)).toEqual([0, 0]);
+
+    heard.length = 0;
+    status = "yes";
+
+    for (const listener of listeners) {
+      listener();
+    }
+
+    await sleep();
+
+    expect(heard).toEqual([["a_b"]]);
+    expect(list()).toEqual([["a_b"], ["a_b"], ["a_b"]]);
+    expect(await call()).toEqual({ status: "done" });
+    expect(run).toHaveBeenCalledOnce();
+
+    agents.dispose();
+  });
 });

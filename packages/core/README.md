@@ -2,7 +2,7 @@
 
 **One list of everything your app can do.** The menu, the keys, the buttons, your code and AI agents all read it from there. It depends on nothing, and touches neither `window` nor `document`.
 
-> This is the first version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
+> This is an early version. [What was checked, and what nobody has seen yet](https://github.com/priemskiyyy/deed/blob/main/docs/verification.md).
 
 ```ts
 import { action, Deed } from "@priemskiyyy/deed";

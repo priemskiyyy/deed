@@ -5,7 +5,7 @@ description: "Write one action, press it from a button and from code, and test i
 
 # Getting started
 
-::: warning The first version
+::: warning An early version
 [What was checked](./verification.md) says what you can rely on, and what nobody has seen yet.
 :::
 

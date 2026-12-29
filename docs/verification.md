@@ -5,7 +5,7 @@ description: "What was checked, how, and what nobody has seen yet."
 
 # What was checked
 
-This is the first version, and no app uses it yet.
+This is an early version, and no app uses it yet.
 
 ## How
 
@@ -36,6 +36,12 @@ On 28 December 2026 the example ran as a release build on an iPhone 12 Pro with 
 - A link that opens a note does it at once. One that adds or removes a note asks first and says that a link wants it, also when the link started the app.
 - A quick action works on both while the app is alive, and on Android also when it starts the app.
 - **On an iPhone, a quick action that starts the app is lost with `expo-quick-actions` 6.0.2 and Expo SDK 58.** The app opens, and `QuickActions.initial` is `undefined`. The SDK reads the action from the launch options of the `AppDelegate`. An app with a `SceneDelegate` gets it somewhere else. One that is pressed while the app is alive works, and on Android both do.
+
+On 29 December 2026 the code of 0.2.0 ran on the same two phones, again as a release build. For this trial, "Delete for good" had a rule that knew nothing in the first 30 seconds and answered `unknown`:
+
+- The button was grey at first, and could be pressed after 30 seconds without a touch.
+- A link that wants to delete a note said "One moment" in that time. It asked nothing and deleted nothing.
+- Later the same link asked and said that a link wants it, and a yes deleted the note. A no, which was only tried on Android, deleted nothing.
 
 ## What nobody has seen yet
 

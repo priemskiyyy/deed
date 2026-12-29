@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/deed-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The deed command: what an app can do, what agents see of it, and whether it is true.",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "@modelcontextprotocol/server": "^2.6.0"
   },
   "peerDependencies": {
-    "@priemskiyyy/deed": ">=0.1.0 <0.2"
+    "@priemskiyyy/deed": ">=0.2.0 <0.3"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",

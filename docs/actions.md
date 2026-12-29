@@ -26,6 +26,8 @@ An action is an object. `action()` finds out its types, and everything else is a
 
 `title`, `keywords` and `choices` are functions, so that they follow the language and the data.
 
+`who` of the Deed has to fit every `can`. Where it may be `null`, because nobody is signed in, each of them takes `User | null` and says what to do: `can: (user: User | null) => user !== null || "Sign in first"`.
+
 ## One file for each part of the app
 
 ```ts

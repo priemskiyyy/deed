@@ -9,6 +9,7 @@ Every package has the same version. [What was checked, and what nobody has seen 
 - **`explain` has the words for it.** A Deed whose rules decide does not compile without it, and it has to know every reason of every rule. A Deed whose rules only answer `true` or words needs none.
 - **`Action` has two more types at its end,** for what `can` and `when` answer. They have a default.
 - **What is no answer is told.** When code without types lets `can` or `when` answer `false` or nothing at all, `why` was `false` or `undefined`. Now it has words, and `onError` hears of it. It was a no before and is one now.
+- **Fixed: `who` may give `User | null`,** or one of two kinds of person. Before, a `can: (user: User | null) => …` let no `who` at all compile. Every `can` has to take whatever `who` gives.
 - [The rights](docs/rights.md) shows the whole way, from the rule to the button to the server.
 
 ## @priemskiyyy/deed-react 0.2.0 - 2026-12-30

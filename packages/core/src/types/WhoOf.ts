@@ -2,17 +2,11 @@ import type { Actions } from "src/types/Actions";
 import type { EachOf } from "src/types/internal/EachOf";
 import type { WhoIn } from "src/types/internal/WhoIn";
 
-type Known<One> = One extends unknown
+/** The question of each action about the person. As a function, because `User | null` is one answer, and a union of them would look like two questions. */
+type Asks<One> = One extends unknown
   ? unknown extends WhoIn<One>
     ? never
-    : WhoIn<One>
-  : never;
-
-/** One that is all of them. */
-type Both<Each> = (Each extends unknown ? (one: Each) => void : never) extends (
-  one: infer All,
-) => void
-  ? All
+    : (who: WhoIn<One>) => void
   : never;
 
 /**
@@ -23,4 +17,5 @@ type Both<Each> = (Each extends unknown ? (one: Each) => void : never) extends (
  * type Who = WhoOf<typeof deed.options.actions>; // User
  * ```
  */
-export type WhoOf<All extends Actions> = Both<Known<EachOf<All>>>;
+export type WhoOf<All extends Actions> =
+  Asks<EachOf<All>> extends (who: infer Who) => void ? Who : never;

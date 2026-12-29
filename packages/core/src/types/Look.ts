@@ -5,6 +5,7 @@
  * - `incomplete`: something of the input is missing, or wrong.
  * - `denied`: not this person. `why` says it.
  * - `unfit`: not this thing, or not now. `why` says it.
+ * - `unclear`: nobody knows yet, because a rule answered `unknown`. It is no no.
  * - `absent`: whoever does it is not on the screen.
  *
  * @example
@@ -20,5 +21,6 @@ export type Look = {
   | { state: "incomplete"; why: null }
   | { state: "denied"; why: string }
   | { state: "unfit"; why: string }
+  | { state: "unclear"; why: string }
   | { state: "absent"; why: null }
 );

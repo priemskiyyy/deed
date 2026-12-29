@@ -5,7 +5,12 @@ import { match } from "ts-pattern";
 export const describeOutcome = (outcome: Outcome | { status: "unknown" }) =>
   match(outcome)
     .with({ status: "done" }, { status: "refused" }, () => null)
-    .with({ status: "denied" }, { status: "unfit" }, ({ why }) => why)
+    .with(
+      { status: "denied" },
+      { status: "unfit" },
+      { status: "unclear" },
+      ({ why }) => why,
+    )
     .with(
       { status: "invalid" },
       { status: "unknown" },

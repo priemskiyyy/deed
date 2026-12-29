@@ -1,5 +1,6 @@
 import type { Choice } from "src/types/Choice";
 import type { Context } from "src/types/Context";
+import type { Decision } from "src/types/Decision";
 import type { InOf } from "src/types/InOf";
 import type { ForAgents } from "src/types/internal/ForAgents";
 import type { May } from "src/types/May";
@@ -19,6 +20,8 @@ export type Action<
   Result = unknown,
   Who = unknown,
   Icon = never,
+  Can extends May<Decision> = May,
+  When extends May<Decision> = May,
 > = {
   /** For people: the menu, the button, the list of shortcuts. */
   title?: () => string;
@@ -31,9 +34,9 @@ export type Action<
   /** What an agent hears of the result. Without it, only that it is done. */
   output?: Schema;
   /** Whether this person may do it at all. */
-  can?: (who: Who) => May;
+  can?: (who: Who) => Can;
   /** Whether it makes sense for this very thing. */
-  when?: (input: OutOf<Input>, who: Who) => May;
+  when?: (input: OutOf<Input>, who: Who) => When;
   /** One row in the menu for each, instead of one that asks for more. */
   choices?: () => Choice<NoInfer<InOf<Input>>, NoInfer<Icon>>[];
   /** Without it, a component does it while it is on the screen. */

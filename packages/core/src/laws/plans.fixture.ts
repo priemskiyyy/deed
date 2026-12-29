@@ -24,7 +24,8 @@ export type Step =
   | { act: "undo"; isGood: boolean }
   | { act: "reset" }
   | { act: "who"; name: string }
-  | { act: "odd"; value: string; isOdd: boolean };
+  | { act: "odd"; value: string; isOdd: boolean }
+  | { act: "rights"; areKnown: boolean };
 
 /** What code answers instead of a screen. `mistake` breaks. */
 export type Brought = "yes" | "no" | "mistake" | null;
@@ -65,6 +66,7 @@ const createRule = (name: string) =>
       ),
       isStrict: fc.boolean(),
       owner: fc.constantFrom(null, null, "ada", "bob"),
+      decides: fc.constantFrom<ModelRule["decides"]>(null, null, "can", "when"),
       hasRun: fc.constantFrom(true, true, true, false),
       hasUndo: fc.constantFrom(true, true, false),
     })
@@ -157,6 +159,10 @@ const STEP = fc.oneof(
       .tuple(fc.constantFrom(...VALUES), fc.boolean())
       .map(([value, isOdd]) => ({ act: "odd", value, isOdd })),
   ),
+  steps(
+    4,
+    fc.boolean().map((areKnown) => ({ act: "rights", areKnown })),
+  ),
 );
 
 const ACTS: Step["act"][] = [
@@ -169,6 +175,7 @@ const ACTS: Step["act"][] = [
   "reset",
   "who",
   "odd",
+  "rights",
 ];
 
 /** A life in which everything happens gets nowhere: with each new person nothing can be taken back any more. So each life goes without some of it. */

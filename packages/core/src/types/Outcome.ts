@@ -7,7 +7,7 @@ import type { Undone } from "src/types/Undone";
  * ```ts
  * match(await deed.do.notes.archive({ note }))
  *   .with({ status: "done" }, () => close())
- *   .with({ status: "denied" }, { status: "unfit" }, ({ why }) => say(why))
+ *   .with({ status: "denied" }, { status: "unfit" }, { status: "unclear" }, ({ why }) => say(why))
  *   .with({ status: "failed" }, () => showTryAgain())
  *   .with({ status: "invalid" }, { status: "refused" }, { status: "absent" }, () => {})
  *   .exhaustive();
@@ -26,6 +26,8 @@ export type Outcome<Result = unknown> =
   | { status: "denied"; why: string }
   /** Not this thing, or not now. */
   | { status: "unfit"; why: string }
+  /** Nobody knows yet whether it may be done, so it was not. */
+  | { status: "unclear"; why: string }
   /** A person was asked and said no, or nobody could be asked. */
   | { status: "refused" }
   /** Whoever does it is not on the screen. */

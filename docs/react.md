@@ -90,7 +90,7 @@ export const Archive = ({ note }: { note: string }) => {
 };
 ```
 
-`state` is `ready`, `incomplete`, `denied`, `unfit` or `absent`, and `why` has the words for the two that have a reason. Of a hundred rows, only those render that say something else.
+`state` is `ready`, `incomplete`, `denied`, `unfit`, `unclear` or `absent`. `why` has the words for `denied`, `unfit` and `unclear`, and it is `null` for the others. [`unclear`](./rights.md#while-nobody-knows) says that nobody knows yet, so show that the button waits. Of a hundred rows, only those render that say something else.
 
 ## The menu
 

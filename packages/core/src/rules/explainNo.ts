@@ -10,7 +10,11 @@ export const explainNo = (
     return { status: "invalid", issues: verdict.issues };
   }
 
-  if (verdict.state === "denied" || verdict.state === "unfit") {
+  if (
+    verdict.state === "denied" ||
+    verdict.state === "unfit" ||
+    verdict.state === "unclear"
+  ) {
     return { status: verdict.state, why: verdict.why };
   }
 

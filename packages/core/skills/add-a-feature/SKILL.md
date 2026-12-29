@@ -117,6 +117,8 @@ declare module "@priemskiyyy/deed-react" {
 
 There is one `declare module` in an app. The empty import belongs to it: without it TypeScript says TS2664. When `useAction` wants a `Handle<unknown>`, this file is not a part of the program.
 
+`can` and `when` may answer with a decision of `@priemskiyyy/grant`, such as `when: ({ ticket }, { rights }) => rights.ticket.close(find(ticket))`. Then the Deed needs `explain`, with words for each reason, and `grant.rights` in `watch`. While nobody knows the rights, the state is `unclear`: show that the button waits. Your server has to ask the same rules again. `docs/rights.md` in the repository has the whole way.
+
 `watch` has everything that changes what `can`, `when` or a title says. When a button shows what was true a moment ago, something is missing there.
 
 ## In React
@@ -158,7 +160,12 @@ import { deed } from "src/deed";
 export const archive = async (note: string) =>
   match(await deed.do.notes.archive({ note }))
     .with({ status: "done" }, () => null)
-    .with({ status: "denied" }, { status: "unfit" }, ({ why }) => why)
+    .with(
+      { status: "denied" },
+      { status: "unfit" },
+      { status: "unclear" },
+      ({ why }) => why,
+    )
     .with({ status: "invalid" }, ({ issues }) => issues.join(", "))
     .with({ status: "refused" }, { status: "absent" }, () => null)
     .with({ status: "failed" }, () => "That went wrong. Try it again.")

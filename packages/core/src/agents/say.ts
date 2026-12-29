@@ -56,7 +56,11 @@ export const say = (
     return { status, issues, selected };
   }
 
-  if (outcome.status === "denied" || outcome.status === "unfit") {
+  if (
+    outcome.status === "denied" ||
+    outcome.status === "unfit" ||
+    outcome.status === "unclear"
+  ) {
     return { status: outcome.status, why: outcome.why };
   }
 

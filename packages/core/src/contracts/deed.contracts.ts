@@ -115,9 +115,14 @@ match(outcome)
     expectTypeOf(result).toEqualTypeOf<{ was: number }>();
     expectTypeOf(undo).not.toBeAny();
   })
-  .with({ status: "denied" }, { status: "unfit" }, ({ why }) => {
-    expectTypeOf(why).toEqualTypeOf<string>();
-  })
+  .with(
+    { status: "denied" },
+    { status: "unfit" },
+    { status: "unclear" },
+    ({ why }) => {
+      expectTypeOf(why).toEqualTypeOf<string>();
+    },
+  )
   .with({ status: "invalid" }, ({ issues }) => {
     expectTypeOf(issues).toEqualTypeOf<string[]>();
   })
@@ -130,6 +135,7 @@ const isShown: { [Name in State]: boolean } = {
   incomplete: false,
   denied: true,
   unfit: true,
+  unclear: true,
   absent: false,
 };
 
@@ -387,5 +393,5 @@ showResult(outcome.result);
 
 match(outcome)
   .with({ status: "done" }, () => {})
-  // @ts-expect-error five others can come of it too
+  // @ts-expect-error six others can come of it too
   .exhaustive();

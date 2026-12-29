@@ -50,6 +50,7 @@ match(answer)
   .with(
     { status: "denied" },
     { status: "unfit" },
+    { status: "unclear" },
     { status: "refused" },
     ({ why }) => {
       expectTypeOf(why).toEqualTypeOf<string>();

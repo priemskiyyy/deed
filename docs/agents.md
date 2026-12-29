@@ -54,7 +54,7 @@ export const deed = new Deed({
 
 The name for agents is `notes_archive`. What an input means belongs into its schema, with `.describe()`.
 
-A tool that this person may not use is not in the list, and whoever calls it anyway hears `unknown`, as for a name that does not exist. So an agent cannot find out what others may do.
+A tool that this person may not use is not in the list, and whoever calls it anyway hears `unknown`, as for a name that does not exist. So an agent cannot find out what others may do. While [nobody knows yet](./rights.md#while-nobody-knows) whether they may, it is not in the list either, and whoever calls it hears `unclear`.
 
 ## What an agent may do
 
@@ -77,6 +77,7 @@ An object with a `status`, and words for what it can do better:
 | `{ status: "invalid", issues, selected }`       | The input does not fit. `selected` is what is on the screen |
 | `{ status: "unfit", why }`                      | It makes no sense now. `why` has your words                 |
 | `{ status: "denied", why }`                     | The right was lost while it waited. `why` has your words    |
+| `{ status: "unclear", why }`                    | Nobody knows yet whether this person may. Nothing ran       |
 | `{ status: "refused", why }`                    | Nobody said yes to it. It should not try again              |
 | `{ status: "failed" }`                          | Something broke. What it was stays with you, in `onEvent`   |
 | `{ status: "absent" }`, `{ status: "unknown" }` | Nobody on this screen does it, or there is no such name     |

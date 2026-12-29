@@ -39,6 +39,6 @@ if (outcome.status === "done") {
 | `@priemskiyyy/deed/agents`  | `webmcp`, `mcp` and `tools`                         |
 | `@priemskiyyy/deed/testing` | `attack`, `stress`, `outline` and `compareOutlines` |
 
-It needs a schema library with Standard Schema and Standard JSON Schema, such as Zod 4, Valibot, ArkType or Effect. [The documentation](https://github.com/priemskiyyy/deed#readme) has the rest.
+It needs a schema library with Standard Schema and Standard JSON Schema, such as Zod 4, Valibot, ArkType or Effect. A rule may answer with a decision of `@priemskiyyy/grant`, or of anything else with a `status` of `yes`, `no` or `unknown`. [The documentation](https://github.com/priemskiyyy/deed#readme) has the rest.
 
 For coding agents there is a [skill](skills/add-a-feature/SKILL.md) in this package.

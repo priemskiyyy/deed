@@ -1,3 +1,4 @@
+import { listTools } from "src/agents/listTools";
 import { tellAnswer } from "src/agents/tellAnswer";
 import { tools } from "src/agents/tools";
 import type { Call } from "src/types/agents/Call";
@@ -5,6 +6,7 @@ import type { ObjectSchema } from "src/types/agents/ObjectSchema";
 import type { Said } from "src/types/agents/Said";
 import type { Trust } from "src/types/agents/Trust";
 import type { AnyDeed } from "src/types/AnyDeed";
+import type { ToolsOptions } from "src/types/internal/ToolsOptions";
 
 type Listed = {
   name: string;
@@ -32,11 +34,11 @@ export const mcp = (
   deed: AnyDeed,
   { trust = "ask" }: { trust?: Trust } = {},
 ) => {
-  const create = () => tools(deed, { trust, from: "mcp" });
+  const options: ToolsOptions = { trust, from: "mcp" };
 
   return {
     list: () =>
-      create().map(
+      tools(deed, options).map(
         ({
           name,
           title,
@@ -58,13 +60,16 @@ export const mcp = (
           },
         }),
       ),
-    call: async (name: string, input?: unknown, options?: Call) => {
-      const tool = create().find((one) => one.name === name);
+    call: async (name: string, input?: unknown, given?: Call) => {
+      // Also one that is not in the list yet. It says itself that nobody knows, and that is not the same as no such tool.
+      const found = listTools(deed, options).find(
+        ({ tool }) => tool.name === name,
+      );
 
       const answer: Said =
-        tool === undefined
+        found === undefined
           ? { status: "unknown" }
-          : await tool.run(input, options);
+          : await found.tool.run(input, given);
 
       const text: { type: "text"; text: string } = {
         type: "text",

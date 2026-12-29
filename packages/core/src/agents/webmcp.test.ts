@@ -3,6 +3,7 @@ import { joinSignals } from "src/agents/joinSignals";
 import { webmcp } from "src/agents/webmcp";
 import { Deed } from "src/Deed";
 import { createNotes, sleep } from "src/Deed.fixture";
+import { createTickets } from "src/Deed.grant.fixture";
 import type { ModelContext } from "src/types/agents/ModelContext";
 import { afterEach, expect, test } from "vitest";
 
@@ -401,4 +402,24 @@ test("a call that is over hears no longer whether somebody gives up", () => {
   asked.abort();
 
   expect(signal.aborted).toBe(false);
+});
+
+test("a tool comes by itself once somebody knows the rights, and goes when nobody does", async () => {
+  const { deed, know, forget } = createTickets();
+  const { context, open } = createBrowser();
+  const agents = webmcp(deed, { context });
+  const list = () => Array.from(open.keys());
+
+  agents.start();
+  await sleep();
+  expect(list()).toEqual([]);
+
+  await know("agent");
+  await sleep();
+  expect(list()).toEqual(["tickets_close"]);
+
+  forget();
+  expect(list()).toEqual([]);
+
+  agents.dispose();
 });

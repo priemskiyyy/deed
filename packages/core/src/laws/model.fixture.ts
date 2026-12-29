@@ -9,6 +9,8 @@ import type { State } from "src/types/State";
 export type Page =
   | { what: "who"; name: string }
   | { what: "odd"; value: string; isOdd: boolean }
+  /** Whether anybody knows what this person may do. */
+  | { what: "rights"; areKnown: boolean }
   | { what: "select"; at: number; fields: Given }
   | { what: "mount"; at: number; action: string }
   | { what: "leave"; of: number }
@@ -33,6 +35,8 @@ export type ModelRule = {
   /** Whether a field that nobody asked for breaks it. */
   isStrict: boolean;
   owner: string | null;
+  /** The rule that answers with a decision, and asks the rights first. */
+  decides: "can" | "when" | null;
   hasRun: boolean;
   hasUndo: boolean;
 };
@@ -63,6 +67,15 @@ const isOdd = (diary: Page[], value: string | null) =>
 
     return page.isOdd;
   }, false);
+
+const areRightsKnown = (diary: Page[]) =>
+  diary.reduce((areSoFar, page) => {
+    if (page.what !== "rights") {
+      return areSoFar;
+    }
+
+    return page.areKnown;
+  }, true);
 
 /** The last who selected something wins, and whoever selected nothing said nothing. */
 export const readSelection = (diary: Page[]) => {
@@ -127,7 +140,11 @@ export const readState = (
   rule: ModelRule,
   given: Given,
 ): State => {
-  const { id, fields, owner, hasRun } = rule;
+  const { id, fields, owner, decides, hasRun } = rule;
+
+  if (decides === "can" && !areRightsKnown(diary)) {
+    return "unclear";
+  }
 
   if (owner !== null && owner !== readWho(diary)) {
     return "denied";
@@ -146,6 +163,10 @@ export const readState = (
 
   if (!isWhole(rule, given)) {
     return "incomplete";
+  }
+
+  if (decides === "when" && !areRightsKnown(diary)) {
+    return "unclear";
   }
 
   if (fields.some(({ name }) => isOdd(diary, given[name] ?? null))) {

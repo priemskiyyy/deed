@@ -11,4 +11,5 @@ export type Verdict =
   | { state: "incomplete"; issues: string[] }
   | { state: "denied"; why: string }
   | { state: "unfit"; why: string }
+  | { state: "unclear"; why: string }
   | { state: "absent" };

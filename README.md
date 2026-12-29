@@ -102,12 +102,21 @@ import { deed } from "src/deed";
 export const archive = async (note: string) =>
   match(await deed.do.notes.archive({ note }))
     .with({ status: "done" }, () => "Archived")
-    .with({ status: "denied" }, { status: "unfit" }, ({ why }) => why)
+    .with(
+      { status: "denied" },
+      { status: "unfit" },
+      { status: "unclear" },
+      ({ why }) => why,
+    )
     .with({ status: "refused" }, { status: "absent" }, () => null)
     .with({ status: "invalid" }, ({ issues }) => issues.join(", "))
     .with({ status: "failed" }, () => "That went wrong. Try it again.")
     .exhaustive();
 ```
+
+## The rights
+
+`can` and `when` answer `true`, or why not. They may also hand on what [grant](https://github.com/priemskiyyy/grant) decided, such as `rights.ticket.close(ticket)`. The menu, the key, the button and agents follow it, and while nobody knows the rights yet, nothing runs and nobody hears a no. [From the rule to the server](docs/rights.md).
 
 ## Let agents in
 

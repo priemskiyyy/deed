@@ -3,12 +3,12 @@ src/contracts/config.contracts.ts
     TS2345 Argument of type '{ inputs: {}; }' is not assignable to parameter of type 'StressOptions<AnyApp> & { create: () => AnyApp | Promise<AnyApp>; }'.
       Property 'create' is missing in type '{ inputs: {}; }' but required in type '{ create: () => AnyApp | Promise<AnyApp>; }'.
   One app is not a new one each time.
-    TS2322 Type '{ deed: Deed<{ notes: { archive: Action<NoInfer<z.ZodObject<{ note: z.ZodString; }, z.core.$strip>>, voi ... er>; }; }>; notes: Set<string>; state: () => Set<string>; }' is not assignable to type '() => AnyApp | Promise<AnyApp>'.
+    TS2322 Type '{ deed: Deed<{ notes: { archive: Action<NoInfer<z.ZodObject<{ note: z.ZodString; }, z.core.$strip>>, voi ... ay>; }; }>; notes: Set<string>; state: () => Set<string>; }' is not assignable to type '() => AnyApp | Promise<AnyApp>'.
       Type '{ deed: Deed<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString; }, $strip>>, void, unknown, ... }>; notes: Set<string>; state: () => Set<string>; }' provides no match for the signature '(): AnyApp | Promise<AnyApp>'.
   A Deed alone does not say what may change.
-    TS2322 Type 'Deed<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString; }, $strip>>, void, unknown, never>; }; }>' is not assignable to type 'AnyApp | Promise<AnyApp>'.
+    TS2322 Type 'Deed<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString; }, $strip>>, void, unknown, never, May, May>; }; }>' is not assignable to type 'AnyApp | Promise<AnyApp>'.
   There is no such action.
-    TS2353 Object literal may only specify known properties, and '"notes.remove"' does not exist in type 'Inputs<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString; }, $strip>>, void, unknown, never>; }; }>'.
+    TS2353 Object literal may only specify known properties, and '"notes.remove"' does not exist in type 'Inputs<{ notes: { archive: Action<NoInfer<ZodObject<{ note: ZodString; }, $strip>>, void, unknown, never, May, May>; }; }>'.
   The id of a note is a text.
     TS2322 Type '{ note: number; }' is not assignable to type '{ note: string; } | { note: string; }[] | undefined'.
       Type 'number' is not assignable to type 'string'.

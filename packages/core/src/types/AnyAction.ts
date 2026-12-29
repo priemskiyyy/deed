@@ -1,5 +1,6 @@
 import type { Choice } from "src/types/Choice";
 import type { Context } from "src/types/Context";
+import type { Decision } from "src/types/Decision";
 import type { ForAgents } from "src/types/internal/ForAgents";
 import type { May } from "src/types/May";
 import type { Schema } from "src/types/Schema";
@@ -19,8 +20,8 @@ export type AnyAction = {
   keys?: string;
   input?: Schema<object, unknown> | undefined;
   output?: Schema;
-  can?(this: void, who: unknown): May;
-  when?(this: void, input: unknown, who: unknown): May;
+  can?(this: void, who: unknown): May<Decision>;
+  when?(this: void, input: unknown, who: unknown): May<Decision>;
   choices?(this: void): Choice<object>[];
   run?(this: void, input: unknown, context: Context): unknown;
   undo?(this: void, input: unknown, result: unknown, context: Context): unknown;

@@ -15,6 +15,8 @@ import {
 import type { Given, ModelRule, Page } from "src/laws/model.fixture";
 import type { Brought, Plan, Step } from "src/laws/plans.fixture";
 import type { AnyAction } from "src/types/AnyAction";
+import type { Decision } from "src/types/Decision";
+import type { May } from "src/types/May";
 import type { Outcome } from "src/types/Outcome";
 import type { State } from "src/types/State";
 import { expect } from "vitest";
@@ -32,6 +34,7 @@ const ANSWERS: { [Name in Exclude<State, "ready">]: string } = {
   incomplete: "invalid",
   denied: "denied",
   unfit: "unfit",
+  unclear: "unclear",
   absent: "absent",
 };
 
@@ -86,6 +89,7 @@ export class World {
   #time = 0;
   #who = "ada";
   #odd = new Set<string | null>();
+  #areRightsKnown = true;
   #isUndoGood = true;
   /** What `run` and `undo` were called with, and what the diary says about it. */
   #did: string[] = [];
@@ -100,6 +104,7 @@ export class World {
     this.#plan = plan;
     this.#deed = new Deed({
       who: () => this.#who,
+      explain: ({ status }) => status,
       actions: {
         x: Object.fromEntries(
           plan.rules.map((rule) => [
@@ -135,11 +140,16 @@ export class World {
       describe: "Does something to it",
       kind: rule.kind,
       input,
-      can: (who) => rule.owner === null || rule.owner === who || "no",
+      can: (who) =>
+        this.#say(rule, "can", rule.owner === null || rule.owner === who),
       when: (given) =>
-        !Object.values(input.parse(given)).some((value) =>
-          this.#odd.has(value),
-        ) || "odd",
+        this.#say(
+          rule,
+          "when",
+          !Object.values(input.parse(given)).some((value) =>
+            this.#odd.has(value),
+          ),
+        ),
     };
 
     if (rule.hasRun) {
@@ -157,6 +167,23 @@ export class World {
     }
 
     return all;
+  }
+
+  /** What a rule answers. One that decides knows nothing without the rights. */
+  #say(
+    { decides }: ModelRule,
+    name: "can" | "when",
+    isRight: boolean,
+  ): May<Decision> {
+    if (decides !== name) {
+      return isRight || "no";
+    }
+
+    if (!this.#areRightsKnown) {
+      return { status: "unknown" };
+    }
+
+    return { status: isRight ? "yes" : "no" };
   }
 
   #work(rule: ModelRule, input: unknown, signal: AbortSignal) {
@@ -332,6 +359,12 @@ export class World {
 
       this.#deed.refresh();
       this.#write({ what: "odd", value: step.value, isOdd: step.isOdd });
+    }
+
+    if (step.act === "rights") {
+      this.#areRightsKnown = step.areKnown;
+      this.#deed.refresh();
+      this.#write({ what: "rights", areKnown: step.areKnown });
     }
   }
 
@@ -730,7 +763,7 @@ export class World {
       this.#plan.rules.flatMap((rule) => {
         const { state } = read(rule, {}, { isPerson: false });
 
-        if (state === "denied" || state === "absent") {
+        if (state === "denied" || state === "absent" || state === "unclear") {
           return [];
         }
 

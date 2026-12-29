@@ -19,6 +19,7 @@ const WORTH_IT = [
   "incomplete",
   "denied",
   "unfit",
+  "unclear",
   "absent",
   "asked",
   "said yes",

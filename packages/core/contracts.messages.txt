@@ -7,6 +7,22 @@ src/contracts/agents.contracts.ts
     TS2345 Argument of type 'number' is not assignable to parameter of type 'string'.
   a browser that cannot take a tool
     TS2741 Property 'registerTool' is missing in type '{}' but required in type 'ModelContext'.
+src/contracts/decision.contracts.ts
+  nobody has words for what grant decides
+    TS2345 Argument of type '{ who: () => Person; actions: { tickets: { close: Action<NoInfer<z.ZodObject<{ ticket: z.Zod ... ng; }, $strip>>, void, Person, never, May, "There is no ticket" | Decision<"closed", "agent", FieldOf<Ticket>>>; }; }>'.
+      Property 'explain' is missing in type '{ who: () => Person; actions: { tickets: { close: Action<NoInfer<z.ZodO ... d in type '{ explain(this: void, reason: Unknown<FieldOf<Ticket>> | No<"closed", "agent", FieldOf<Ticket>>): string; }'.
+  nobody has words for the rule `locked`
+    TS2322 Type '(reason: GrantDecision<"closed">) => "no" | "unknown" | "yes"' is not assignable to type '(this: void, r ...  "no"; because: "field"; fields: FieldOf<Ticket>[]; } | { status: "no"; because: "never"; rule: "locked"; }) => string'.
+      Type 'Ever & { status: "no" | "unknown"; }' is missing the following properties from type '{ status: "no"; because: "field"; fields: string[]; }': because, fields
+  that nobody knows yet is forgotten
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<Unknown<FieldOf<Ticket>>>' has no call signatures.
+  an answer that nobody knows
+    TS2322 Type '() => { status: "maybe"; }' is not assignable to type '(who: unknown) => May<Decision>'.
+      Type '"maybe"' is not assignable to type '"no" | "unknown" | "yes"'.
+  a button cannot wait
+    TS2322 Type '() => Promise<boolean>' is not assignable to type '(who: unknown) => May<Decision>'.
+      Type 'Promise<boolean>' is not assignable to type 'May<Decision>'.
 src/contracts/deed.contracts.ts
   A person says `true` or `false`.
     TS2322 Type '() => string' is not assignable to type 'Confirm'.
@@ -24,36 +40,36 @@ src/contracts/deed.contracts.ts
   a note is a text, whatever else can be selected
     TS2322 Type 'number' is not assignable to type 'string'.
   nothing with a `nota` can be selected
-    TS2353 Object literal may only specify known properties, and 'nota' does not exist in type 'SelectionOf<{ notes: { ar ... ction<NoInfer<ZodObject<{ theme: ZodEnum<{ light: "light"; dark: "dark"; }>; }, $strip>>, void, unknown, never>; }; }>'.
+    TS2353 Object literal may only specify known properties, and 'nota' does not exist in type 'SelectionOf<{ notes: { ar ... fer<ZodObject<{ theme: ZodEnum<{ light: "light"; dark: "dark"; }>; }, $strip>>, void, unknown, never, May, May>; }; }>'.
   an agent has to know what it does to things
-    TS2345 Argument of type '{ describe: string; run: () => void; }' is not assignable to parameter of type '(Action<undefined, void, unknown, never> & { choices?: () => []; output?: undefined; }) & TakenBack'.
+    TS2345 Argument of type '{ describe: string; run: () => void; }' is not assignable to parameter of type '(Action<undefined, void, unknown, never, May, May> & { choices?: () => []; output?: undefined; }) & TakenBack'.
       Property 'kind' is missing in type '{ describe: string; run: () => void; }' but required in type '{ describe: string; kind: Kind; isUntrusted?: boolean; }'.
   what is final cannot be taken back
-    TS2345 Argument of type '{ title: () => string; kind: "final"; undo: () => void; }' is not assignable to parameter of type '(Action<undefined, unknown, unknown, never> & { choices?: () => []; output?: undefined; }) & TakenBack'.
+    TS2345 Argument of type '{ title: () => string; kind: "final"; undo: () => void; }' is not assignable to parameter of type '(Action<undefined, unknown, unknown, never, May, May> & { choices?: () => []; output?: undefined; }) & TakenBack'.
       Type '() => void' is not assignable to type 'undefined'.
   what reads has nothing to take back
-    TS2345 Argument of type '{ title: () => string; kind: "read"; run: () => number; undo: () => void; }' is not assignable to parameter of type '(Action<undefined, number, unknown, never> & { choices?: () => []; output?: undefined; }) & TakenBack'.
+    TS2345 Argument of type '{ title: () => string; kind: "read"; run: () => number; undo: () => void; }' is not assignab ...  type '(Action<undefined, number, unknown, never, May, May> & { choices?: () => []; output?: undefined; }) & TakenBack'.
       Type '() => void' is not assignable to type 'undefined'.
   no such choice
     TS2322 Type '() => [{ readonly id: "x"; readonly title: "X"; readonly input: { readonly theme: "blue"; }; }]' is not  ... ht"; }>, never>[]) & (() => [{ readonly id: "x"; readonly title: "X"; readonly input: { readonly theme: "blue"; }; }])'.
       Type '"blue"' is not assignable to type '"dark" | "light"'.
   the rights need to know who it is
-    TS2345 Argument of type '{ actions: { a: { b: Action<undefined, unknown, User, never>; }; }; }' is not assignable to parameter of type 'Options<{ a: { b: Action<undefined, unknown, User, never>; }; }>'.
-      Property 'who' is missing in type '{ actions: { a: { b: Action<undefined, unknown, User, never>; }; }; }' but required in type '{ who: () => User; }'.
+    TS2345 Argument of type '{ actions: { a: { b: Action<undefined, unknown, User, never, true | "", May>; }; }; }' is not assignable to parameter of type 'Options<{ a: { b: Action<undefined, unknown, User, never, true | "", May>; }; }>'.
+      Property 'who' is missing in type '{ actions: { a: { b: Action<undefined, unknown, User, never, true | "", May>; }; }; }' but required in type '{ who: () => User; }'.
   a reason is a text, and not a false
-    TS2322 Type '(who: User) => boolean' is not assignable to type '(who: User) => May'.
-      Type 'boolean' is not assignable to type 'May'.
+    TS2322 Type '(who: User) => boolean' is not assignable to type '(who: User) => May<Decision>'.
+      Type 'boolean' is not assignable to type 'May<Decision>'.
   somebody else than the rights are about
     TS2322 Type 'number' is not assignable to type 'string'.
   no such action
-    TS2551 Property 'archiv' does not exist on type '{ archive: Handle<Action<NoInfer<ZodObject<{ note: ZodString; }, $st ... ver>>; count: Handle<Action<undefined, { count: number; secret: string; }, unknown, never>>; }'. Did you mean 'archive'?
+    TS2551 Property 'archiv' does not exist on type '{ archive: Handle<Action<NoInfer<ZodObject<{ note: ZodString; }, $st ... nt: Handle<Action<undefined, { count: number; secret: string; }, unknown, never, May, May>>; }'. Did you mean 'archive'?
   a component does what the action says, with what it says
     TS2339 Property 'nota' does not exist on type '{ note: string; }'.
   an agent would hear only that it is done, because `run` gives something else
     TS2375 Type 'ZodObject<{ count: ZodNumber; }, $strip>' is not assignable to type 'Schema & ZodObject<{ count: ZodNumb ... s output"' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
       Type 'ZodObject<{ count: ZodNumber; }, $strip>' is not assignable to type '"What run gives does not fit this output"'.
   what an agent hears needs an action that it sees
-    TS2345 Argument of type '{ title: () => string; isUntrusted: true; run: () => void; }' is not assignable to parameter of type '(Action<undefined, void, unknown, never> & { choices?: () => []; output?: undefined; }) & TakenBack'.
+    TS2345 Argument of type '{ title: () => string; isUntrusted: true; run: () => void; }' is not assignable to parameter of type '(Action<undefined, void, unknown, never, May, May> & { choices?: () => []; output?: undefined; }) & TakenBack'.
       Type '{ title: () => string; isUntrusted: true; run: () => void; }' is missing the following properties from type '{ describe: string; kind: Kind; isUntrusted?: boolean; }': describe, kind
   an input has names
     TS2322 Type 'ZodString' is not assignable to type 'Schema<object, unknown>'.
@@ -61,20 +77,20 @@ src/contracts/deed.contracts.ts
   an outcome is looked at before its result is used
     TS2339 Property 'result' does not exist on type 'Outcome<{ was: number; }>'.
       Property 'result' does not exist on type '{ status: "invalid"; issues: string[]; }'.
-  five others can come of it too
+  six others can come of it too
     TS2349 This expression is not callable.
       Type 'NonExhaustiveError<{ status: "invalid"; issues: string[]; } | { status: "denied"; why: string; } | { sta ... ng; } | { status: "refused"; } | { status: "absent"; } | { status: "failed"; error: unknown; }>' has no call signatures.
 src/contracts/testing.contracts.ts
   no such action
-    TS2353 Object literal may only specify known properties, and '"notes.move"' does not exist in type 'Inputs<{ notes: { ... Object<{ note: ZodString; }, $strip>>, boolean, unknown, never>; clear: Action<undefined, void, unknown, never>; }; }>'.
+    TS2353 Object literal may only specify known properties, and '"notes.move"' does not exist in type 'Inputs<{ notes: { ... ring; }, $strip>>, boolean, unknown, never, May, May>; clear: Action<undefined, void, unknown, never, May, May>; }; }>'.
   a wrong input
     TS2322 Type '{ note: number; }' is not assignable to type '{ note: string; } | { note: string; }[] | undefined'.
       Type 'number' is not assignable to type 'string'.
   an app without a state cannot be compared
-    TS2322 Type '{ deed: Deed<{ notes: { remove: Action<NoInfer<z.ZodObject<{ note: z.ZodString; }, z.core.$strip>>, bool ...  never>; clear: Action<undefined, void, unknown, never>; }; }>; }' is not assignable to type 'AnyApp | Promise<AnyApp>'.
-      Property 'state' is missing in type '{ deed: Deed<{ notes: { remove: Action<NoInfer<z.ZodObject<{ note: z.ZodS ... ip>>, boolean, unknown, never>; clear: Action<undefined, void, unknown, never>; }; }>; }' but required in type 'AnyApp'.
+    TS2322 Type '{ deed: Deed<{ notes: { remove: Action<NoInfer<z.ZodObject<{ note: z.ZodString; }, z.core.$strip>>, bool ... lear: Action<undefined, void, unknown, never, May, May>; }; }>; }' is not assignable to type 'AnyApp | Promise<AnyApp>'.
+      Property 'state' is missing in type '{ deed: Deed<{ notes: { remove: Action<NoInfer<z.ZodObject<{ note: z.ZodS ... wn, never, May, May>; clear: Action<undefined, void, unknown, never, May, May>; }; }>; }' but required in type 'AnyApp'.
   a wrong input among right ones
     TS2741 Property 'note' is missing in type '{}' but required in type '{ note: string; }'.
   a law answers
-    TS2322 Type '() => void' is not assignable to type '(app: { notes: Map<string, string>; state: () => Map<string, stri ... ; }, $strip>>, boolean, unknown, never>; clear: Action<undefined, void, unknown, never>; }; }>; }) => string | boolean'.
+    TS2322 Type '() => void' is not assignable to type '(app: { notes: Map<string, string>; state: () => Map<string, stri ... an, unknown, never, May, May>; clear: Action<undefined, void, unknown, never, May, May>; }; }>; }) => string | boolean'.
       Type 'void' is not assignable to type 'string | boolean'.

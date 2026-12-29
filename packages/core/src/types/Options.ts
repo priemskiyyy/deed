@@ -1,7 +1,9 @@
 import type { Actions } from "src/types/Actions";
+import type { Decision } from "src/types/Decision";
 import type { DeedEvent } from "src/types/DeedEvent";
 import type { IdOf } from "src/types/IdOf";
 import type { QuestionOf } from "src/types/QuestionOf";
+import type { ReasonOf } from "src/types/ReasonOf";
 import type { WhoOf } from "src/types/WhoOf";
 
 type Asked<One> = One extends unknown ? Omit<One, "answer"> : never;
@@ -34,4 +36,10 @@ export type Options<All extends Actions> = {
   onError?(this: void, error: unknown): void;
 } & (unknown extends WhoOf<All>
   ? { who?: () => unknown }
-  : { who: () => WhoOf<All> });
+  : { who: () => WhoOf<All> }) &
+  ([ReasonOf<All>] extends [never]
+    ? { explain?(this: void, reason: Decision): string }
+    : {
+        /** Words for each decision of a rule that is no yes, for people and for agents. */
+        explain(this: void, reason: ReasonOf<All>): string;
+      });

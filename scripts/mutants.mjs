@@ -16,7 +16,7 @@ const NAME_VALUE = `${CORE}/rules/nameValue.ts`;
 const OPEN_PARTS = `${CORE}/testing/attack/listOpenParts.ts`;
 const READ_VALUE = `${CORE}/rules/readValue.ts`;
 const COLLECT_FIELDS = `${CORE}/rules/collectFields.ts`;
-const TOOLS = `${CORE}/agents/tools.ts`;
+const TOOLS = `${CORE}/agents/listTools.ts`;
 const SAY = `${CORE}/agents/say.ts`;
 const CUT = `${CORE}/agents/createCut.ts`;
 const MAY_BE = `${CORE}/agents/mayBeObject.ts`;
@@ -145,20 +145,20 @@ export const mutants = [
   {
     name: "nobody is denied",
     file: JUDGE,
-    before: "if (may !== true) {",
-    after: "if (may !== true && false) {",
+    before: 'if (may.is !== "yes") {',
+    after: 'if (may.is === "unknown") {',
   },
   {
     name: "everything makes sense",
     file: JUDGE,
-    before: "if (fits !== true) {",
-    after: "if (fits !== true && false) {",
+    before: 'if (fits.is !== "yes") {',
+    after: 'if (fits.is === "unknown") {',
   },
   {
     name: "a rule that breaks says yes",
     file: JUDGE,
-    before: "      report(error);\n\n      return BROKEN;",
-    after: "      report(error);\n\n      return true;",
+    before: 'return { is: "no", why: BROKEN };',
+    after: 'return { is: "yes" };',
   },
   {
     name: "nobody knows who it is, and they may",
@@ -170,9 +170,9 @@ export const mutants = [
   {
     name: "whoever may not hears that it is not there",
     file: JUDGE,
-    before: '    return { state: "denied", why: may };',
+    before: "    return { state: PERSON[may.is], why: may.why };",
     after:
-      '    return run === undefined\n      ? { state: "absent" }\n      : { state: "denied", why: may };',
+      '    return run === undefined\n      ? { state: "absent" }\n      : { state: PERSON[may.is], why: may.why };',
   },
   {
     name: "code means what is selected",
@@ -308,13 +308,13 @@ export const mutants = [
   },
   {
     name: "an agent brings the word of a person, and it is lost",
-    file: `${CORE}/agents/tools.ts`,
+    file: TOOLS,
     before: "          confirm,\n",
     after: "",
   },
   {
     name: "the AI SDK is told that nobody has to be asked",
-    file: `${CORE}/agents/tools.ts`,
+    file: TOOLS,
     before: 'const isWanted = trust === "ask";',
     after: 'const isWanted = trust === "read";',
   },
@@ -462,6 +462,46 @@ export const mutants = [
     file: READ_ACTIONS,
     before: "/^[a-z_][\\w-]*$/i",
     after: "/^\\w[\\w-]*$/i",
+  },
+
+  // ---- What grant decides.
+  {
+    name: "nobody knows yet, and it is a no",
+    file: JUDGE,
+    before: "return { is: may.status, why: findWords(may) };",
+    after: 'return { is: "no", why: findWords(may) };',
+  },
+  {
+    name: "nobody knows yet, and it is a yes",
+    file: JUDGE,
+    before: 'if (may.status === "yes") {',
+    after: 'if (may.status !== "no") {',
+  },
+  {
+    name: "nobody knows yet about the thing, and it runs",
+    file: JUDGE,
+    before: 'if (fits.is !== "yes") {',
+    after: 'if (fits.is === "no") {',
+  },
+  {
+    name: "words that break make a no of it",
+    file: JUDGE,
+    before:
+      "      return explain(reason);\n    } catch (error) {\n      report(error);\n\n      return BROKEN;",
+    after:
+      "      return explain(reason);\n    } catch (error) {\n      throw error;",
+  },
+  {
+    name: "an agent is shown what nobody knows yet",
+    file: `${CORE}/agents/tools.ts`,
+    before: 'if (state === "unclear") {',
+    after: 'if (state === "absent") {',
+  },
+  {
+    name: "an agent hears that there is no such tool, and nobody knows yet",
+    file: `${CORE}/agents/mcp.ts`,
+    before: "({ tool }) => tool.name === name,",
+    after: '({ state, tool }) => tool.name === name && state !== "unclear",',
   },
 
   // ---- Agents.
@@ -2236,7 +2276,7 @@ export const mutants = [
   },
   {
     name: "the selection is read as the agent reads it",
-    file: "packages/core/src/agents/tools.ts",
+    file: TOOLS,
     before: "known: input.known }",
     after: "known: { root: input.schema } }",
   },

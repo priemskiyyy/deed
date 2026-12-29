@@ -14,6 +14,8 @@ export type Said =
   | { status: "invalid"; issues: string[]; selected?: { [name: string]: Json } }
   | { status: "denied"; why: string }
   | { status: "unfit"; why: string }
+  /** Nobody knows yet. It may be tried again later. */
+  | { status: "unclear"; why: string }
   | { status: "refused"; why: string }
   | { status: "absent" }
   | { status: "failed" }

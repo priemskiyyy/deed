@@ -2,6 +2,17 @@
 
 Every package has the same version. [What was checked, and what nobody has seen yet](docs/verification.md).
 
+## Unreleased
+
+### @priemskiyyy/deed
+
+- **`can` and `when` may answer with a decision** of [`@priemskiyyy/grant`](https://github.com/priemskiyyy/grant): `when: ({ ticket }, { rights }) => rights.ticket.close(find(ticket))`. Anything with a `status` of `yes`, `no` or `unknown` fits, and Deed still depends on nothing.
+- **`explain` has the words for it.** A Deed whose rules decide does not compile without it, and it has to know every reason of every rule. A Deed whose rules only answer `true` or words needs none.
+- **Breaking: there is a new answer, `unclear`.** Nobody knows yet, because a rule answered `unknown`. Nothing runs, nobody is asked, and agents do not see the tool until it is known. An exhaustive `match` over an outcome, a `state` or what an agent hears does not compile until it knows `unclear`. Without `explain` you never get one, so put it beside `denied` and `unfit`, which have a `why` too.
+- **`Action` has two more types at its end,** for what `can` and `when` answer. They have a default.
+- **What is no answer is told.** When code without types lets `can` or `when` answer `false` or nothing at all, `why` was `false` or `undefined`. Now it has words, and `onError` hears of it. It was a no before and is one now.
+- [The rights](docs/rights.md) shows the whole way, from the rule to the button to the server.
+
 ## @priemskiyyy/deed 0.1.0 - 2026-12-28
 
 The first version.

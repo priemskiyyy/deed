@@ -241,6 +241,46 @@ describe("useAction", () => {
     expect(app.did).toEqual(["attach bees.txt"]);
   });
 
+  test("a button and a row wait while nobody knows the rights, and then they are ready", async () => {
+    const app = createNotes();
+    const { remove } = app.deed.do.notes;
+
+    app.now.decision = { status: "unknown" };
+
+    const { result } = renderHook(
+      () => {
+        const offers = useOffers();
+
+        return {
+          button: useAction(remove, { note: "1" }),
+          row: offers.find(({ id }) => id === remove.id),
+        };
+      },
+      { wrapper: provide(app) },
+    );
+
+    app.deed.select({ note: "1" });
+
+    const unclear = { state: "unclear", why: "One moment" };
+
+    expect(result.current).toMatchObject({ button: unclear, row: unclear });
+    expect(await result.current.button.run()).toEqual({
+      status: "unclear",
+      why: "One moment",
+    });
+    expect(app.did).toEqual([]);
+
+    act(() => {
+      app.now.decision = { status: "yes" };
+      app.tell();
+    });
+
+    const ready = { state: "ready", why: null };
+
+    expect(result.current).toMatchObject({ button: ready, row: ready });
+    expect(app.did).toEqual([]);
+  });
+
   test("a handle of a module is about the person of the tree", async () => {
     const app = createNotes();
     const { remove } = app.deed.do.notes;

@@ -13,6 +13,7 @@ const sidebar = [
   { text: "What Deed is", link: "/" },
   { text: "Getting started", link: "/getting-started" },
   { text: "Actions", link: "/actions" },
+  { text: "Rights", link: "/rights" },
   { text: "React", link: "/react" },
   { text: "Agents", link: "/agents" },
   { text: "A phone", link: "/phone" },

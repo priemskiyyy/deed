@@ -18,8 +18,8 @@ An action is an object. `action()` finds out its types, and everything else is a
 | `input`       | A schema. What comes from outside is checked before anything runs                                     |
 | `output`      | A schema for what an agent hears of the result                                                        |
 | `isUntrusted` | The answer has words of other people in it, and an agent must not obey them                           |
-| `can`         | Whether this person may do it at all. `true`, or why not                                              |
-| `when`        | Whether it makes sense for this very thing. `true`, or why not                                        |
+| `can`         | Whether this person may do it at all. `true`, why not, or [a decision](./rights.md)                   |
+| `when`        | Whether it makes sense for this very thing. The same answers                                          |
 | `choices`     | One row in the menu for each, instead of one that would have to ask                                   |
 | `run`         | What it does. Without it, a component does it while it is on the screen                               |
 | `undo`        | How it is taken back                                                                                  |
@@ -85,22 +85,28 @@ const outcome = await deed.do.notes.archive({ note: "1" });
 
 export const words = match(outcome)
   .with({ status: "done" }, () => "Archived")
-  .with({ status: "denied" }, { status: "unfit" }, ({ why }) => why)
+  .with(
+    { status: "denied" },
+    { status: "unfit" },
+    { status: "unclear" },
+    ({ why }) => why,
+  )
   .with({ status: "invalid" }, ({ issues }) => issues.join(", "))
   .with({ status: "refused" }, { status: "absent" }, () => null)
   .with({ status: "failed" }, () => "That went wrong. Try it again.")
   .exhaustive();
 ```
 
-| `status`  | Means                                | Has              |
-| --------- | ------------------------------------ | ---------------- |
-| `done`    | It ran                               | `result`, `undo` |
-| `invalid` | The input does not fit               | `issues`         |
-| `denied`  | Not this person                      | `why`            |
-| `unfit`   | Not this thing, or not now           | `why`            |
-| `refused` | Nobody said yes to it                |                  |
-| `absent`  | Whoever does it is not on the screen |                  |
-| `failed`  | `run` threw                          | `error`          |
+| `status`  | Means                                                                                    | Has              |
+| --------- | ---------------------------------------------------------------------------------------- | ---------------- |
+| `done`    | It ran                                                                                   | `result`, `undo` |
+| `invalid` | The input does not fit                                                                   | `issues`         |
+| `denied`  | Not this person                                                                          | `why`            |
+| `unfit`   | Not this thing, or not now                                                               | `why`            |
+| `unclear` | [Nobody knows yet](./rights.md#while-nobody-knows) whether it may be done, so it was not | `why`            |
+| `refused` | Nobody said yes to it                                                                    |                  |
+| `absent`  | Whoever does it is not on the screen                                                     |                  |
+| `failed`  | `run` threw                                                                              | `error`          |
 
 `undo` is `null` for an action that has none. `done` with a result that does not fit its `output` is still `done`: you get the result, an agent hears no word of it, and `onError` hears `RESULT_UNFIT`.
 
@@ -331,15 +337,15 @@ export const deed = new Deed({
 
 What Deed itself says is a `DeedError` with a `code`:
 
-| `code`          | Means                                                                             |
-| --------------- | --------------------------------------------------------------------------------- |
-| `WRONG_LIST`    | The list cannot work as it is written. It is thrown where the Deed is made        |
-| `NO_PROVIDER`   | A hook was called outside of `DeedProvider`. It is thrown there                   |
-| `NOBODY_TO_ASK` | Something needs a yes, and nobody draws the question. The answer was no           |
-| `SCHEMA_WAITS`  | A schema answers with a promise, and a button has to know at once                 |
-| `NOT_TELLABLE`  | A schema cannot be written as JSON Schema, so no agent sees the action            |
-| `RESULT_UNFIT`  | A result does not fit its `output`, so an agent heard only that it is done        |
-| `SOMEBODY_ELSE` | Somebody took back what was done before `reset()`. It is the `error` of that undo |
+| `code`          | Means                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `WRONG_LIST`    | The list cannot work as it is written. It is thrown where the Deed is made. A decision without `explain` is told to `onError` |
+| `NO_PROVIDER`   | A hook was called outside of `DeedProvider`. It is thrown there                                                               |
+| `NOBODY_TO_ASK` | Something needs a yes, and nobody draws the question. The answer was no                                                       |
+| `SCHEMA_WAITS`  | A schema answers with a promise, and a button has to know at once                                                             |
+| `NOT_TELLABLE`  | A schema cannot be written as JSON Schema, so no agent sees the action                                                        |
+| `RESULT_UNFIT`  | A result does not fit its `output`, so an agent heard only that it is done                                                    |
+| `SOMEBODY_ELSE` | Somebody took back what was done before `reset()`. It is the `error` of that undo                                             |
 
 ## Mistakes that do not compile
 
@@ -352,7 +358,7 @@ import { action } from "@priemskiyyy/deed";
 export const empty = action({ describe: "Empties the bin", run: () => {} });
 ```
 
-Nor does a wrong input, an answer that nobody handled, a `can` about another person, an `output` that `run` does not give, an `undo` for something final, or the name of an action that does not exist. [All of them, with their messages](https://github.com/priemskiyyy/deed/blob/main/packages/core/contracts.messages.txt).
+Nor does a wrong input, an answer that nobody handled, a `can` about another person, a decision that nobody has words for, an `output` that `run` does not give, an `undo` for something final, or the name of an action that does not exist. [All of them, with their messages](https://github.com/priemskiyyy/deed/blob/main/packages/core/contracts.messages.txt).
 
 ## The file behind the samples
 

@@ -21,6 +21,7 @@ import { readValue } from "src/rules/readValue";
 import type { Actions } from "src/types/Actions";
 import type { AnyAction } from "src/types/AnyAction";
 import type { Brought } from "src/types/Brought";
+import type { Decision } from "src/types/Decision";
 import type { DeedEvent } from "src/types/DeedEvent";
 import type { Do } from "src/types/Do";
 import type { Entry } from "src/types/Entry";
@@ -546,7 +547,11 @@ export class Deed<All extends Actions = Actions> {
         isAsked: isAsked({ kind: entry.action.kind, isWanted: false }),
       }) !== undefined;
 
-    if (verdict.state === "denied" || verdict.state === "unfit") {
+    if (
+      verdict.state === "denied" ||
+      verdict.state === "unfit" ||
+      verdict.state === "unclear"
+    ) {
       return { state: verdict.state, why: verdict.why, isRunning };
     }
 
@@ -559,6 +564,7 @@ export class Deed<All extends Actions = Actions> {
       person,
       run: this.#findRun(entry),
       read,
+      explain: this.#explain,
       report: this.#report,
     });
   }
@@ -759,6 +765,20 @@ export class Deed<All extends Actions = Actions> {
       this.#report(error);
     }
   }
+
+  #explain = (reason: Decision) => {
+    const { explain } = this.#options;
+
+    if (explain === undefined) {
+      throw new DeedError({
+        code: "WRONG_LIST",
+        message:
+          "a rule answered with a decision, and nobody has words for it. Give the Deed an `explain`.",
+      });
+    }
+
+    return explain(reason);
+  };
 
   #report = (error: unknown) => {
     report(this.#options, error);

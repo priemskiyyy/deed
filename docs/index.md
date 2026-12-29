@@ -40,7 +40,7 @@ An action has its words, its input, who may do it, when it makes sense, what it 
 
 ## The rules it keeps
 
-1. **Rights are asked each time it runs,** and not only when it is drawn. After a person took a while to answer, again.
+1. **Rights are asked each time it runs,** and not only when it is drawn. After a person took a while to answer, again. They may come from [grant](./rights.md), and what nobody knows yet is no no, and never runs.
 2. **Pressed twice, it is still one,** for the same thing.
 3. **Every run answers and never throws.** All answers have a `status`.
 4. **An agent never does more than you said:** `read`, `ask` or `free`. What is final is asked in each of them.

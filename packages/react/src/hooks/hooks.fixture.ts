@@ -1,4 +1,5 @@
 import { action, Deed } from "@priemskiyyy/deed";
+import type { Decision } from "@priemskiyyy/deed";
 import { z } from "zod";
 
 export type User = { id: string; isOwner: boolean };
@@ -30,7 +31,13 @@ const createSignal = () => {
 export const createNotes = () => {
   const { subscribe, tell, countListeners } = createSignal();
   const user: User = { id: "ada", isOwner: true };
-  const now = { user, language: "en" };
+
+  const now: { user: User; language: string; decision: Decision | null } = {
+    user,
+    language: "en",
+    decision: null,
+  };
+
   const archived = new Set<string>();
   const did: string[] = [];
   const errors: string[] = [];
@@ -51,6 +58,7 @@ export const createNotes = () => {
     onError: (error) => {
       errors.push(String(error));
     },
+    explain: () => "One moment",
     actions: {
       notes: {
         archive: action({
@@ -77,7 +85,7 @@ export const createNotes = () => {
           title: () => "Delete",
           kind: "final",
           input: note,
-          can: (who: User) => who.isOwner || "Only the owner",
+          can: (who: User) => now.decision ?? (who.isOwner || "Only the owner"),
           run: ({ note }) => {
             did.push(`delete ${note}`);
           },

@@ -283,6 +283,49 @@ new Deed({
   },
 });
 
+// Nobody is signed in, or there are two kinds of person. A right that asks about all of them gets all of them.
+declare const signedIn: User | null | undefined;
+declare const person: User | { invitedBy: string };
+
+const members = new Deed({
+  who: () => signedIn,
+  onEvent: ({ who }) => {
+    expectTypeOf(who).toEqualTypeOf<
+      (User & { id: string }) | null | undefined
+    >();
+  },
+  actions: {
+    a: {
+      b: action({
+        title: () => "b",
+        can: (who: User | null | undefined) => who?.isOwner || "no",
+        when: (_, who) => who !== null || "Sign in first",
+        run: (_, { who }) => {
+          expectTypeOf(who).toEqualTypeOf<User | null | undefined>();
+        },
+      }),
+      c: action({
+        title: () => "c",
+        can: (who: { id: string } | null | undefined) => who?.id ?? "no",
+      }),
+    },
+  },
+});
+
+members.for(null);
+
+new Deed({
+  who: () => person,
+  actions: {
+    a: {
+      b: action({
+        title: () => "b",
+        can: (who: User | { invitedBy: string }) => "isOwner" in who || "no",
+      }),
+    },
+  },
+});
+
 // The keys that somebody chose, by the name of the action.
 new Deed({
   keys: (id, keys) => {
@@ -364,6 +407,20 @@ new Deed({
   actions: {
     a: {
       b: action({ title: () => "x", can: (who: User) => who.isOwner || "" }),
+    },
+  },
+});
+
+new Deed({
+  // @ts-expect-error one of the rights knows nobody who is signed out
+  who: () => signedIn,
+  actions: {
+    a: {
+      b: action({
+        title: () => "b",
+        can: (who: User | null | undefined) => who?.isOwner || "no",
+      }),
+      c: action({ title: () => "c", can: (who: User) => who.isOwner || "no" }),
     },
   },
 });

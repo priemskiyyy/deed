@@ -4,7 +4,7 @@ import path from "node:path";
 import { workspace } from "./packages.mjs";
 
 // Written by pnpm, and nobody chooses the words in it.
-const GIVEN = /^(?:pnpm-lock\.yaml$|vendor\/.*\.tgz$)/;
+const GIVEN = /^pnpm-lock\.yaml$/;
 
 const FORBIDDEN = [
   { name: "an em dash", pattern: /\u2014|&(?:mdash|#8212);/ },

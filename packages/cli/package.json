@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/deed-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The deed command: what an app can do, what agents see of it, and whether it is true.",
   "type": "module",
   "license": "MIT",

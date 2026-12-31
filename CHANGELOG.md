@@ -2,6 +2,20 @@
 
 Every package has the same version. [What was checked, and what nobody has seen yet](docs/verification.md).
 
+## @priemskiyyy/deed 0.2.1 - 2026-12-31
+
+- **Fixed: what is in an input may come from another JavaScript realm.** A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. Deed took such an object, Date, Map or Set for something that is only the same as itself. It mattered where a schema hands on what came, such as `z.unknown()` or ArkType. A finished app is hardly affected, because it has one realm.
+  - The same input twice at once ran twice, and `isRunning` was `false` for it.
+  - When such an object was changed while a person was asked, their yes still counted, and the action ran with what they had not seen. Now it is `unfit`, as for any other input.
+
+## @priemskiyyy/deed-react 0.2.1 - 2026-12-31
+
+- `useAction` keeps its `run` for an input of another realm that is written in a component. It was a new function on every render.
+
+## @priemskiyyy/deed-cli 0.2.1 - 2026-12-31
+
+- Nothing new here. Every package has the same version.
+
 ## @priemskiyyy/deed 0.2.0 - 2026-12-30
 
 - **Breaking: there is a new answer, `unclear`.** Nobody knows yet, because a rule answered `unknown`. Nothing runs, nobody is asked, and an agent that calls it hears `unclear`. An exhaustive `match` over an outcome, a `state` or what an agent hears does not compile until it knows `unclear`. Without `explain` you never get one, so put it beside `denied` and `unfit`, which have a `why` too.

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/deed-react",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The hooks for Deed: a button, a menu, a question and an undo that all say the same.",
   "type": "module",
   "license": "MIT",

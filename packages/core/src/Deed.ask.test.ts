@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { type } from "arktype";
 import { action } from "src/action";
 import { Deed } from "src/Deed";
@@ -416,6 +417,14 @@ describe("while an agent asks", () => {
     ).toEqual(changed);
     // Nobody can say whether this one is still the same.
     expect(await ask({ note: "3", deep })).toEqual(changed);
+
+    const foreign: unknown = runInNewContext("({ at: 1 })");
+
+    expect(
+      await ask({ note: "5", deep: foreign }, () => {
+        runInNewContext("foreign.at = 2", { foreign });
+      }),
+    ).toEqual(changed);
     expect(await ask({ note: "4" })).toMatchObject({ status: "done" });
     expect(did).toEqual(["4"]);
   });

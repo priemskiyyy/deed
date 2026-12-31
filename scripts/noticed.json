@@ -436,5 +436,9 @@
   "an agent is shown what nobody knows yet": "packages/core/src/laws/proof.property.test.ts > Deed and the diary say the same after every step of a random life",
   "words that break make a no of it": "packages/core/src/Deed.grant.test.ts > what breaks > words that break do not turn one answer into another",
   "an agent hears that there is no such tool, and nobody knows yet": "packages/core/src/Deed.grant.test.ts > nobody knows yet > an agent that calls it anyway hears that nobody knows, and not that there is no such tool",
-  "a tool goes because nobody knows whether a call goes through": "packages/core/src/laws/proof.property.test.ts > Deed and the diary say the same after every step of a random life"
+  "a tool goes because nobody knows whether a call goes through": "packages/core/src/laws/proof.property.test.ts > Deed and the diary say the same after every step of a random life",
+  "what comes from another realm is only the same as itself": "packages/core/src/Deed.run.test.ts > pressed twice > the same thing out of another realm is the same thing",
+  "a day of another realm is only the same as itself": "packages/core/src/Deed.run.test.ts > pressed twice > the same thing out of another realm is the same thing",
+  "a button forgets an input of another realm on every render": "packages/react/src/utils/isSameInput.test.ts > what comes from another realm",
+  "a button forgets a day of another realm on every render": "packages/react/src/utils/isSameInput.test.ts > what comes from another realm"
 }

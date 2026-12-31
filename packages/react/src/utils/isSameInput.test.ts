@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { isSameInput } from "src/utils/isSameInput";
 import { expect, test } from "vitest";
 
@@ -9,6 +10,17 @@ test("lists, days and whatever is in them", () => {
   expect(isSameInput({ day: new Date(5) }, { day: new Date(5) })).toBe(true);
   expect(isSameInput({ day: new Date(5) }, { day: new Date(6) })).toBe(false);
   expect(isSameInput({ note: null }, { note: {} })).toBe(false);
+});
+
+test("what comes from another realm", () => {
+  const read = (at: number): unknown =>
+    runInNewContext(`({ notes: [{ at: ${at} }], day: new Date(${at}) })`);
+
+  expect(isSameInput(read(5), read(5))).toBe(true);
+  expect(isSameInput(read(5), read(6))).toBe(false);
+  expect(isSameInput(read(5), { notes: [{ at: 5 }], day: new Date(5) })).toBe(
+    true,
+  );
 });
 
 test("a field that says nothing is not another field", () => {

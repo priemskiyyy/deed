@@ -1,3 +1,4 @@
+import { isKind } from "src/internal/isKind";
 import { isPlain } from "src/internal/isPlain";
 import { identify } from "src/rules/identify";
 import { listEntries } from "src/rules/listEntries";
@@ -29,22 +30,20 @@ export const fingerprint = (
       return `[${value.map(read).join()}]`;
     }
 
-    if (value instanceof Date) {
+    if (isKind(value, "Date")) {
       return `Date(${value.getTime()})`;
     }
 
-    if (value instanceof Map) {
-      const fields: Map<unknown, unknown> = value;
-
+    if (isKind(value, "Map")) {
       return `Map(${Array.from(
-        fields,
+        value,
         ([key, field]) => `${read(key)},${read(field)}`,
       )
         .sort()
         .join(";")})`;
     }
 
-    if (value instanceof Set) {
+    if (isKind(value, "Set")) {
       return `Set(${Array.from(value, read).sort().join()})`;
     }
 

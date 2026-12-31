@@ -78,6 +78,18 @@ export const mutants = [
     after: 'return value;\n    }\n\n    if (typeof value === "bigint")',
   },
   {
+    name: "what comes from another realm is only the same as itself",
+    file: `${CORE}/internal/isPlain.ts`,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+  },
+  {
+    name: "a day of another realm is only the same as itself",
+    file: `${CORE}/internal/isKind.ts`,
+    before: "Object.prototype.toString.call(value) === `[object ${name}]`",
+    after: "value instanceof { Date, Map, Set }[name]",
+  },
+  {
     name: "two files are one",
     file: FINGERPRINT,
     before: "if (isDeep && Object.keys(value).length > 0) {",
@@ -1446,6 +1458,18 @@ export const mutants = [
     before:
       "return isSameObject(one, other, (field, otherField) =>\n    isSameInput(field, otherField, depth + 1),\n  );",
     after: "return isSameObject(one, other);",
+  },
+  {
+    name: "a button forgets an input of another realm on every render",
+    file: SAME_INPUT,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+  },
+  {
+    name: "a button forgets a day of another realm on every render",
+    file: SAME_INPUT,
+    before: 'Object.prototype.toString.call(value) === "[object Date]"',
+    after: "value instanceof Date",
   },
   {
     name: "a button is about what it was about before",

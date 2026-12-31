@@ -6,8 +6,20 @@ const DEEPEST = 20;
 const isObject = (value: unknown): value is object =>
   typeof value === "object" && value !== null;
 
-const isPlain = (value: object) =>
-  Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype;
+const isPlain = (value: object) => {
+  const prototype: unknown = Object.getPrototypeOf(value);
+
+  // Another realm, such as the one of `fetch` in a test with Jest, has an `Object.prototype` of its own.
+  return (
+    Array.isArray(value) ||
+    prototype === null ||
+    Object.getPrototypeOf(prototype) === null
+  );
+};
+
+/** Also a day of another realm, which is no `instanceof` our `Date`. */
+const isDate = (value: unknown): value is Date =>
+  Object.prototype.toString.call(value) === "[object Date]";
 
 /** Whether two inputs say the same, also with a list in them. A file is only the same as itself, and a day is the same as the same day. */
 export const isSameInput = (
@@ -19,7 +31,7 @@ export const isSameInput = (
     return true;
   }
 
-  if (one instanceof Date && other instanceof Date) {
+  if (isDate(one) && isDate(other)) {
     return one.getTime() === other.getTime();
   }
 

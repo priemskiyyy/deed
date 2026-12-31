@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { toStandardJsonSchema } from "@valibot/to-json-schema";
 import { type } from "arktype";
 import { Schema as EffectSchema } from "effect";
@@ -198,6 +199,22 @@ describe("pressed twice", () => {
         { x: 1, y: { p: 1, q: [3, 2] } },
       ]),
     ).toBe(2);
+  });
+
+  test("the same thing out of another realm is the same thing", async () => {
+    const read = (source: string): unknown => runInNewContext(`(${source})`);
+    const any = z.object({ thing: z.any() });
+
+    for (const source of [
+      "{ x: 1 }",
+      "new Date(1)",
+      "new Map([[1, 2]])",
+      "new Set([1])",
+    ]) {
+      const [one, other] = [{ thing: read(source) }, { thing: read(source) }];
+
+      expect(await countRuns(any, [one, other]), source).toBe(1);
+    }
   });
 
   test("a default that is written out is the same as one that is left out", async () => {

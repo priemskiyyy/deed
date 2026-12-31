@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach that every new feature is an action first, with its words, rights, undo and an input that `attack` knows, before any button, key or agent uses it."
   type: core
   library: "@priemskiyyy/deed"
-  library_version: "0.2.0"
+  library_version: "0.2.1"
 sources:
   - src/action.ts
   - src/Deed.ts

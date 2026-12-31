@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/deed",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "One list of everything an app can do, for its menu, its keys, its buttons, its code and AI agents. Typed, headless, without a dependency.",
   "type": "module",
   "license": "MIT",

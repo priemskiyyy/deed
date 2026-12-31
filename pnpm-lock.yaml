@@ -21,8 +21,8 @@ importers:
         specifier: 1.63.0
         version: 1.63.0
       '@priemskiyyy/grant':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.0
+        version: 0.2.0
       '@tanstack/intent':
         specifier: 0.5.7
         version: 0.5.7
@@ -1561,8 +1561,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@priemskiyyy/grant@0.1.0':
-    resolution: {integrity: sha512-JBU1hjXT6xZW6eKZ1kygWo5eluOn/p3Nk5UXtwHvJlHwgHFdtwL6h73upEb/xRoGyY+j/aA57Sbsor4pc8oe8A==}
+  '@priemskiyyy/grant@0.2.0':
+    resolution: {integrity: sha512-FiTZKM3MQBe3VrrOd3yFDkPpLI9u93GCDig9ew2f3RVmYwejFAWXA+W3tSl1agL/PU2wvUirFLaIIr1H6foJXg==}
 
   '@publint/pack@0.1.7':
     resolution: {integrity: sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g==}
@@ -7045,7 +7045,7 @@ snapshots:
     dependencies:
       playwright: 1.63.0
 
-  '@priemskiyyy/grant@0.1.0': {}
+  '@priemskiyyy/grant@0.2.0': {}
 
   '@publint/pack@0.1.7':
     dependencies:
